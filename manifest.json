@@ -1,0 +1,24 @@
+{
+  "name": "GA-EHS Phone Gate Access",
+  "short_name": "HIM-GATE",
+  "description": "Sistem Akses Masuk HP Karyawan berbasis QR Code - PT. Handal Indonesia Motor Purwakarta",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b132b",
+  "theme_color": "#0b132b",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
