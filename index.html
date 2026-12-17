@@ -2026,6 +2026,176 @@
       display: block;
     }
 
+    /* Monitoring Scan Karyawan */
+    .mon-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 1280px) {
+      .mon-stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 768px) {
+      .mon-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    }
+    @media (max-width: 520px) {
+      .mon-stats-grid { grid-template-columns: 1fr; }
+    }
+    .mon-progress-card {
+      background: #ffffff;
+      border: 1px solid var(--gray-200);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+    .mon-progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .mon-progress-track {
+      width: 100%;
+      height: 14px;
+      background: #fee2e2;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      border: 1px solid #e2e8f0;
+    }
+    .mon-progress-fill-scanned {
+      height: 100%;
+      background: linear-gradient(90deg, #16a34a 0%, #22c55e 100%);
+      transition: width 0.35s ease;
+    }
+    .mon-progress-fill-unscanned {
+      height: 100%;
+      background: linear-gradient(90deg, #ef4444 0%, #f87171 100%);
+      transition: width 0.35s ease;
+    }
+    .mon-progress-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--navy-700);
+    }
+    .mon-legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+    .mon-tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--gray-100);
+      padding-bottom: 12px;
+    }
+    .mon-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--gray-200);
+      background: #f8fafc;
+      color: var(--navy-700);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .mon-tab-btn:hover {
+      border-color: #93c5fd;
+      background: #eff6ff;
+    }
+    .mon-tab-btn.active-scanned {
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+      color: #ffffff;
+      border-color: #15803d;
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.25);
+    }
+    .mon-tab-btn.active-unscanned {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      color: #ffffff;
+      border-color: #dc2626;
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.25);
+    }
+    .mon-tab-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: rgba(15, 23, 42, 0.08);
+      color: inherit;
+    }
+    .mon-tab-btn.active-scanned .mon-tab-count,
+    .mon-tab-btn.active-unscanned .mon-tab-count {
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+    .mon-avatar-thumb {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #e2e8f0;
+      border: 1.5px solid #cbd5e1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      flex-shrink: 0;
+    }
+    .mon-avatar-thumb.is-clickable {
+      cursor: zoom-in;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .mon-avatar-thumb.is-clickable:hover {
+      transform: scale(1.06);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+    }
+    .mon-avatar-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+    .mon-mini-bar {
+      width: 84px;
+      height: 8px;
+      border-radius: 999px;
+      background: #fee2e2;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+    .mon-mini-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #16a34a 0%, #22c55e 100%);
+      border-radius: 999px;
+    }
+
     /* ============================================================================
      * VERCEL NATIVE RESPONSIVE & PERFORMANCE ENHANCEMENTS
      * ============================================================================ */
@@ -2249,6 +2419,9 @@
         </button>
         <button class="nav-item" data-tab="history" onclick="switchAdminTab('history')">
           <i data-lucide="history"></i> Riwayat Scan
+        </button>
+        <button class="nav-item" data-tab="monitoring" onclick="switchAdminTab('monitoring')">
+          <i data-lucide="scan-search"></i> Monitoring Scan Karyawan
         </button>
         <button class="nav-item" data-tab="reports" onclick="switchAdminTab('reports')">
           <i data-lucide="bar-chart-3"></i> Laporan
@@ -2562,6 +2735,179 @@
                   </tr>
                 </thead>
                 <tbody id="histTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB E2: MONITORING SCAN KARYAWAN -->
+        <section id="tab-monitoring" class="hidden">
+          <div class="card" style="padding:14px 18px;margin-bottom:16px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;font-size:15.5px;font-weight:700;color:var(--navy-800);">
+                  <span class="title-accent-bar"></span>
+                  <i data-lucide="scan-search" style="width:18px;height:18px;color:#2563eb;"></i>
+                  <span>Monitoring Kepatuhan Scan Karyawan</span>
+                </div>
+                <div id="monDateMetaInfo" style="font-size:12px;color:var(--slate-500);margin-top:3px;">
+                  Menampilkan perbandingan karyawan aktif yang sudah dan belum scan QR.
+                </div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                <button type="button" class="btn btn-primary btn-sm" onclick="loadScanMonitoring({ force: true })">
+                  <i data-lucide="refresh-cw" style="width:14px;height:14px;"></i> Refresh Data
+                </button>
+                <button type="button" class="btn btn-soft-green btn-sm" onclick="exportMonitoringExcel('scanned')">
+                  <i data-lucide="file-spreadsheet" style="width:14px;height:14px;"></i> Excel Sudah Scan
+                </button>
+                <button type="button" class="btn btn-soft-red btn-sm" onclick="exportMonitoringExcel('unscanned')">
+                  <i data-lucide="file-spreadsheet" style="width:14px;height:14px;"></i> Excel Belum Scan
+                </button>
+                <button type="button" class="btn btn-navy btn-sm" onclick="exportMonitoringExcel('all')">
+                  <i data-lucide="download" style="width:14px;height:14px;"></i> Excel Seluruh Rekap
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="monStatsGrid" class="mon-stats-grid"></div>
+
+          <div class="mon-progress-card" id="monProgressBox">
+            <div class="mon-progress-top">
+              <div style="font-size:13.5px;font-weight:700;color:var(--navy-800);display:flex;align-items:center;gap:7px;">
+                <i data-lucide="activity" style="width:16px;height:16px;color:#2563eb;"></i>
+                <span>Progres Kepatuhan Scan QR</span>
+              </div>
+              <div id="monProgressPctText" style="font-size:13px;font-weight:700;color:#15803d;">0% Sudah Scan | 0% Belum Scan</div>
+            </div>
+            <div class="mon-progress-track">
+              <div id="monProgressScannedBar" class="mon-progress-fill-scanned" style="width:0%;"></div>
+              <div id="monProgressUnscannedBar" class="mon-progress-fill-unscanned" style="width:0%;"></div>
+            </div>
+            <div class="mon-progress-legend">
+              <span id="monLegendScanned"><span class="mon-legend-dot" style="background:#16a34a;"></span>Sudah Scan: 0 karyawan</span>
+              <span id="monLegendUnscanned"><span class="mon-legend-dot" style="background:#ef4444;"></span>Belum Scan: 0 karyawan</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="filter-bar hist-filter-bar">
+              <div class="hist-filter-item">
+                <span class="hist-filter-icon"><i data-lucide="search" style="width:15px;height:15px;"></i></span>
+                <input type="text" id="monSearch" class="form-control" placeholder="Cari Nama atau NIP..." oninput="renderScanMonitoringUI(true)" />
+              </div>
+              <div class="hist-filter-item">
+                <span class="hist-filter-icon"><i data-lucide="calendar" style="width:15px;height:15px;"></i></span>
+                <input type="date" id="monDate" class="form-control" title="Tanggal Monitoring" onchange="loadScanMonitoring()" />
+              </div>
+              <div class="hist-filter-item">
+                <span class="hist-filter-icon"><i data-lucide="layers" style="width:15px;height:15px;"></i></span>
+                <select id="monArea" class="form-select" onchange="onMonitoringAreaChange()">
+                  <option value="">Semua Area (Office &amp; Produksi)</option>
+                  <option value="OFFICE">Office</option>
+                  <option value="PRODUKSI">Produksi</option>
+                </select>
+              </div>
+              <div class="hist-filter-item">
+                <span class="hist-filter-icon"><i data-lucide="building-2" style="width:15px;height:15px;"></i></span>
+                <select id="monDept" class="form-select" onchange="renderScanMonitoringUI(true)">
+                  <option value="">Semua Departemen</option>
+                </select>
+              </div>
+              <div class="hist-filter-item">
+                <span class="hist-filter-icon"><i data-lucide="filter" style="width:15px;height:15px;"></i></span>
+                <select id="monStatus" class="form-select" onchange="onMonitoringStatusFilterChange()">
+                  <option value="all">Semua Status Scan</option>
+                  <option value="scanned">Sudah Scan</option>
+                  <option value="unscanned">Belum Scan</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" style="flex:0 0 auto;min-width:auto;height:40px;padding:0 14px;" onclick="resetMonitoringFilters()">
+                <i data-lucide="rotate-ccw" style="width:14px;height:14px;"></i> Reset Filter
+              </button>
+            </div>
+
+            <div class="mon-tabs-bar">
+              <button type="button" id="monTabBtnScanned" class="mon-tab-btn active-scanned" onclick="switchMonitoringSubTab('scanned')">
+                <i data-lucide="check-circle-2" style="width:16px;height:16px;"></i>
+                <span>Sudah Scan</span>
+                <span id="monTabCountScanned" class="mon-tab-count">0</span>
+              </button>
+              <button type="button" id="monTabBtnUnscanned" class="mon-tab-btn" onclick="switchMonitoringSubTab('unscanned')">
+                <i data-lucide="user-x" style="width:16px;height:16px;"></i>
+                <span>Belum Scan</span>
+                <span id="monTabCountUnscanned" class="mon-tab-count">0</span>
+              </button>
+            </div>
+
+            <div id="monPanelScanned">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th style="width:52px;">No</th>
+                      <th style="width:66px;">Foto</th>
+                      <th>Nama Karyawan</th>
+                      <th>NIP</th>
+                      <th>Departemen</th>
+                      <th>Area</th>
+                      <th>Waktu Scan Terakhir</th>
+                      <th>Status Scan</th>
+                    </tr>
+                  </thead>
+                  <tbody id="monScannedBody"></tbody>
+                </table>
+              </div>
+              <div id="monScannedPager" class="pagination"></div>
+            </div>
+
+            <div id="monPanelUnscanned" class="hidden">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th style="width:52px;">No</th>
+                      <th style="width:66px;">Foto</th>
+                      <th>Nama Karyawan</th>
+                      <th>NIP</th>
+                      <th>Departemen</th>
+                      <th>Area</th>
+                      <th>Status Scan</th>
+                    </tr>
+                  </thead>
+                  <tbody id="monUnscannedBody"></tbody>
+                </table>
+              </div>
+              <div id="monUnscannedPager" class="pagination"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title" style="display:flex;align-items:center;gap:8px;">
+                <span class="title-accent-bar"></span>
+                <i data-lucide="bar-chart-3" style="width:18px;height:18px;color:#2563eb;"></i>
+                <span>Rekapitulasi Scan per Departemen</span>
+              </div>
+              <div id="monDeptSummaryMeta" style="font-size:12px;color:var(--slate-500);font-weight:600;"></div>
+            </div>
+            <div style="height:310px;position:relative;margin-bottom:18px;">
+              <canvas id="monDeptChart"></canvas>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nama Departemen</th>
+                    <th>Area</th>
+                    <th>Total Karyawan Aktif</th>
+                    <th>Sudah Scan</th>
+                    <th>Belum Scan</th>
+                    <th>Persentase Scan</th>
+                  </tr>
+                </thead>
+                <tbody id="monDeptSummaryBody"></tbody>
               </table>
             </div>
           </div>
@@ -3656,7 +4002,7 @@
       offPhotoBase64: '',
       photoHdCache: {},
       photoHdCacheKeys: [],
-      charts: { daily: null, dept: null },
+      charts: { daily: null, dept: null, monDept: null },
       scanConfig: { allowOutScan: false, autoReturnAfterScan: true, scanResultDisplaySeconds: 3 },
       pendingRequests: 0,
       metaLoading: false,
@@ -3664,11 +4010,21 @@
       successPopupTimer: null,
       successPopupOnClose: null,
       lastSettingsData: null,
+      monitoring: {
+        date: '',
+        data: null,
+        activeSubTab: 'scanned',
+        scannedPage: 1,
+        unscannedPage: 1,
+        perPage: 25,
+        liveTicks: 0
+      },
       cacheLoaded: {
         dashboard: false,
         employees: false,
         officers: false,
         history: false,
+        monitoring: false,
         reports: false,
         settings: false,
         meta: false
@@ -3863,29 +4219,30 @@
       getSettings: true,
       getOfficerDashboardData: true,
       getOfficerScanHistory: true,
+      getScanMonitoring: true,
       getDepartments: true,
       getGates: true
     };
     var MUTATION_INVALIDATIONS = {
-      addEmployee: ['employees', 'dashboard', 'meta'],
-      updateEmployee: ['employees', 'dashboard', 'meta'],
-      deleteEmployee: ['employees', 'dashboard', 'meta'],
-      importEmployeesBulk: ['employees', 'dashboard', 'meta'],
-      toggleEmployeeAccess: ['employees', 'dashboard'],
+      addEmployee: ['employees', 'dashboard', 'meta', 'monitoring'],
+      updateEmployee: ['employees', 'dashboard', 'meta', 'monitoring'],
+      deleteEmployee: ['employees', 'dashboard', 'meta', 'monitoring'],
+      importEmployeesBulk: ['employees', 'dashboard', 'meta', 'monitoring'],
+      toggleEmployeeAccess: ['employees', 'dashboard', 'monitoring'],
       toggleQRStatus: ['employees', 'dashboard'],
       regenerateQRCode: ['employees'],
       resetEmployeeScanCooldown: ['employees'],
       createOfficer: ['officers', 'meta'],
       updateOfficer: ['officers', 'meta'],
       deactivateOfficer: ['officers', 'meta'],
-      saveDepartment: ['settings', 'meta', 'employees', 'dashboard'],
-      deleteDepartment: ['settings', 'meta', 'employees', 'dashboard'],
+      saveDepartment: ['settings', 'meta', 'employees', 'dashboard', 'monitoring'],
+      deleteDepartment: ['settings', 'meta', 'employees', 'dashboard', 'monitoring'],
       saveGate: ['settings', 'meta', 'officerDashboard'],
       saveSettings: ['settings', 'publicConfig', 'officerDashboard'],
       updateOwnAccount: ['officers', 'meta'],
       setActiveGate: ['officerDashboard'],
-      validateQRAccess: ['dashboard', 'history_default', 'officerDashboard'],
-      clearScanLogs: ['dashboard', 'history_default', 'officerDashboard']
+      validateQRAccess: ['dashboard', 'history_default', 'officerDashboard', 'monitoring'],
+      clearScanLogs: ['dashboard', 'history_default', 'officerDashboard', 'monitoring']
     };
 
     function swrTokenHash(tok) {
@@ -5052,6 +5409,19 @@
       APP.scanHistory = [];
       APP.reportData = null;
       APP.lastSettingsData = null;
+      if (APP.charts && APP.charts.monDept) {
+        APP.charts.monDept.destroy();
+        APP.charts.monDept = null;
+      }
+      APP.monitoring = {
+        date: '',
+        data: null,
+        activeSubTab: 'scanned',
+        scannedPage: 1,
+        unscannedPage: 1,
+        perPage: 25,
+        liveTicks: 0
+      };
       APP.photoHdCache = {};
       APP.photoHdCacheKeys = [];
       APP.metaLoading = false;
@@ -5062,16 +5432,19 @@
         employees: false,
         officers: false,
         history: false,
+        monitoring: false,
         reports: false,
         settings: false,
         meta: false
       };
       APP.liveSync.lastLogId = '';
       APP.liveSync.lastTodayScans = null;
-      ['dashChartDept', 'empFilterCategory', 'empFilterDept', 'empSearch', 'empFilterStatus', 'qrSearch', 'qrFilterDept', 'qrFilterStatus', 'histDept', 'histOfficer', 'histGate', 'histResult', 'histSearch'].forEach(function(id) {
+      ['dashChartDept', 'empFilterCategory', 'empFilterDept', 'empSearch', 'empFilterStatus', 'qrSearch', 'qrFilterDept', 'qrFilterStatus', 'histDept', 'histOfficer', 'histGate', 'histResult', 'histSearch', 'monSearch', 'monDate', 'monArea', 'monDept'].forEach(function(id) {
         var el = document.getElementById(id);
         if (el) el.value = '';
       });
+      var monStatusEl = document.getElementById('monStatus');
+      if (monStatusEl) monStatusEl.value = 'all';
       callApi('logoutUser', [tok], { silent: true, suppressErrorToast: true }).catch(function() {});
       closeActionSuccessPopup();
       closeModal('forcePwdModal');
@@ -5112,13 +5485,14 @@
       APP.activeAdminTab = tab;
       toggleSidebar(false);
 
-      var tabs = ['dashboard', 'employees', 'qrcodes', 'officers', 'history', 'reports', 'settings', 'adminScanner'];
+      var tabs = ['dashboard', 'employees', 'qrcodes', 'officers', 'history', 'monitoring', 'reports', 'settings', 'adminScanner'];
       var titles = {
         dashboard: 'Dashboard Monitoring',
         employees: 'Data Karyawan',
         qrcodes: 'QR Code Karyawan',
         officers: 'Manajemen Petugas',
         history: 'Riwayat Scan Gate',
+        monitoring: 'Monitoring Scan Karyawan',
         reports: 'Laporan Akses Karyawan',
         settings: isReviewerUser() ? 'Pengaturan Profil' : 'Pengaturan Sistem',
         adminScanner: 'Mode Scan QR Gate'
@@ -5137,6 +5511,7 @@
       if (tab === 'qrcodes') loadQRCodePage();
       if (tab === 'officers') loadOfficers();
       if (tab === 'history') initHistoryFiltersAndLoad();
+      if (tab === 'monitoring') initMonitoringPage();
       if (tab === 'reports') initReportsPage();
       if (tab === 'settings') loadSettingsPage();
       if (tab === 'adminScanner') initAdminScannerMode();
@@ -5224,8 +5599,17 @@
             }
             if (APP.activeAdminTab === 'history') {
               loadAdminScanHistory({ silent: true });
+            } else if (APP.activeAdminTab === 'monitoring') {
+              APP.monitoring.liveTicks = 0;
+              loadScanMonitoring({ silent: true });
             } else if (APP.activeAdminTab === 'reports') {
               loadReports({ silent: true });
+            }
+          } else if (APP.activeAdminTab === 'monitoring') {
+            APP.monitoring.liveTicks = (APP.monitoring.liveTicks || 0) + 1;
+            if (APP.monitoring.liveTicks >= 4) {
+              APP.monitoring.liveTicks = 0;
+              loadScanMonitoring({ silent: true });
             }
           }
         })
@@ -8849,7 +9233,7 @@
       rootClone.querySelectorAll('.sidebar-nav .nav-item').forEach(function(btn) {
         btn.classList.remove('hidden');
       });
-      var clearIds = ['toastContainer', 'printArea', 'adminAreaStatsGrid', 'adminStatsGrid', 'dashRecentBody', 'empTableBody', 'qrGridContainer', 'officersTableBody', 'histTableBody', 'historyStatsGrid', 'empReviewerScopeNote', 'accReviewerScopeBox', 'reportSummaryGrid', 'reportTableContainer', 'settingsGateBody', 'settingsDeptBody', 'offRecentList', 'offHistoryList', 'officerScannerMount', 'adminScannerMount'];
+      var clearIds = ['toastContainer', 'printArea', 'adminAreaStatsGrid', 'adminStatsGrid', 'dashRecentBody', 'empTableBody', 'qrGridContainer', 'officersTableBody', 'histTableBody', 'historyStatsGrid', 'monStatsGrid', 'monScannedBody', 'monUnscannedBody', 'monDeptSummaryBody', 'empReviewerScopeNote', 'accReviewerScopeBox', 'reportSummaryGrid', 'reportTableContainer', 'settingsGateBody', 'settingsDeptBody', 'offRecentList', 'offHistoryList', 'officerScannerMount', 'adminScannerMount'];
       clearIds.forEach(function(id) {
         var el = rootClone.querySelector('#' + id);
         if (el) el.innerHTML = '';
@@ -9368,6 +9752,554 @@
         osc.start();
         osc.stop(ctx.currentTime + (isSuccess ? 0.19 : 0.36));
       } catch (e) {}
+    }
+
+    /* ============================================================================
+     * MONITORING SCAN KARYAWAN (SUDAH & BELUM SCAN + REKAP DEPARTEMEN + EXCEL)
+     * ============================================================================ */
+    function getLocalTodayIsoDate() {
+      var now = new Date();
+      var pad = function(n) { return n < 10 ? '0' + n : String(n); };
+      return now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+    }
+
+    function initMonitoringPage() {
+      var dateEl = document.getElementById('monDate');
+      if (dateEl && !dateEl.value) {
+        dateEl.value = getLocalTodayIsoDate();
+      }
+      loadScanMonitoring();
+    }
+
+    function loadScanMonitoring(opts) {
+      opts = opts || {};
+      var dateEl = document.getElementById('monDate');
+      var targetDate = (dateEl && dateEl.value) ? dateEl.value : getLocalTodayIsoDate();
+      if (dateEl && !dateEl.value) dateEl.value = targetDate;
+
+      if (!APP.cacheLoaded.monitoring || APP.monitoring.date !== targetDate) {
+        var swrMon = SWR_CACHE.get('monitoring', 10 * 60 * 1000);
+        if (swrMon && swrMon.date === targetDate && Array.isArray(swrMon.employees)) {
+          APP.monitoring.date = swrMon.date;
+          APP.monitoring.data = swrMon;
+          APP.cacheLoaded.monitoring = true;
+        }
+      }
+
+      var hasSameDateCache = !!(APP.cacheLoaded.monitoring && APP.monitoring && APP.monitoring.data && APP.monitoring.date === targetDate);
+      if (hasSameDateCache) {
+        populateMonitoringDeptFilter();
+        renderScanMonitoringUI(false);
+      }
+
+      var useSilent = opts.force ? false : (opts.silent !== undefined ? !!opts.silent : hasSameDateCache);
+      callApi('getScanMonitoring', [APP.token, targetDate], {
+        silent: useSilent,
+        suppressErrorToast: useSilent,
+        loadingText: 'Memuat monitoring scan karyawan...'
+      }).then(function(res) {
+        if (!res) return;
+        APP.monitoring.date = res.date || targetDate;
+        APP.monitoring.data = res;
+        APP.cacheLoaded.monitoring = true;
+        SWR_CACHE.set('monitoring', res);
+        if (dateEl && res.date) dateEl.value = res.date;
+        populateMonitoringDeptFilter();
+        renderScanMonitoringUI(false);
+      });
+    }
+
+    function populateMonitoringDeptFilter() {
+      var sel = document.getElementById('monDept');
+      if (!sel) return;
+      var areaFilter = (document.getElementById('monArea') || {}).value || '';
+      var prevVal = sel.value || '';
+      var depts = (APP.monitoring && APP.monitoring.data && APP.monitoring.data.departments) || [];
+      var filtered = depts.filter(function(d) {
+        return !areaFilter || String(d.category || '').toUpperCase() === areaFilter;
+      });
+      sel.innerHTML = '<option value="">Semua Departemen</option>' + filtered.map(function(d) {
+        return '<option value="' + escapeHtml(d.name) + '">' + escapeHtml(d.name) + '</option>';
+      }).join('');
+      var stillValid = filtered.some(function(d) { return d.name === prevVal; });
+      sel.value = stillValid ? prevVal : '';
+    }
+
+    function onMonitoringAreaChange() {
+      populateMonitoringDeptFilter();
+      renderScanMonitoringUI(true);
+    }
+
+    function onMonitoringStatusFilterChange() {
+      var st = (document.getElementById('monStatus') || {}).value || 'all';
+      if (st === 'scanned' || st === 'unscanned') {
+        APP.monitoring.activeSubTab = st;
+      }
+      renderScanMonitoringUI(true);
+    }
+
+    function switchMonitoringSubTab(subTab) {
+      APP.monitoring.activeSubTab = subTab === 'unscanned' ? 'unscanned' : 'scanned';
+      renderScanMonitoringUI(false);
+    }
+
+    function resetMonitoringFilters() {
+      var todayStr = getLocalTodayIsoDate();
+      var searchEl = document.getElementById('monSearch');
+      var dateEl = document.getElementById('monDate');
+      var areaEl = document.getElementById('monArea');
+      var deptEl = document.getElementById('monDept');
+      var statusEl = document.getElementById('monStatus');
+      var prevDate = dateEl ? dateEl.value : todayStr;
+      if (searchEl) searchEl.value = '';
+      if (dateEl) dateEl.value = todayStr;
+      if (areaEl) areaEl.value = '';
+      if (statusEl) statusEl.value = 'all';
+      APP.monitoring.activeSubTab = 'scanned';
+      populateMonitoringDeptFilter();
+      if (deptEl) deptEl.value = '';
+      if (prevDate !== todayStr) {
+        loadScanMonitoring({ force: true });
+      } else {
+        renderScanMonitoringUI(true);
+      }
+    }
+
+    function getMonitoringFilterValues() {
+      return {
+        search: ((document.getElementById('monSearch') || {}).value || '').trim().toLowerCase(),
+        date: (document.getElementById('monDate') || {}).value || (APP.monitoring && APP.monitoring.date) || getLocalTodayIsoDate(),
+        area: (document.getElementById('monArea') || {}).value || '',
+        dept: (document.getElementById('monDept') || {}).value || '',
+        status: (document.getElementById('monStatus') || {}).value || 'all'
+      };
+    }
+
+    function getFilteredMonitoringData() {
+      var raw = (APP.monitoring && APP.monitoring.data) || { date: getLocalTodayIsoDate(), employees: [] };
+      var f = getMonitoringFilterValues();
+      var list = (raw.employees || []).filter(function(emp) {
+        if (f.area && String(emp.areaCode || '').toUpperCase() !== f.area) return false;
+        if (f.dept && emp.department !== f.dept) return false;
+        if (f.search) {
+          var hay = (String(emp.name || '') + ' ' + String(emp.nik || '') + ' ' + String(emp.department || '')).toLowerCase();
+          if (hay.indexOf(f.search) === -1) return false;
+        }
+        return true;
+      });
+
+      var scannedAll = [];
+      var unscannedAll = [];
+      var deptAggMap = {};
+
+      list.forEach(function(emp) {
+        if (emp.hasScanned) {
+          scannedAll.push(emp);
+        } else {
+          unscannedAll.push(emp);
+        }
+        var dKey = emp.department || 'Tidak Diketahui';
+        if (!deptAggMap[dKey]) {
+          deptAggMap[dKey] = {
+            department: dKey,
+            area: emp.area || 'Produksi',
+            totalActive: 0,
+            scanned: 0,
+            unscanned: 0,
+            pctScanned: 0
+          };
+        }
+        deptAggMap[dKey].totalActive++;
+        if (emp.hasScanned) deptAggMap[dKey].scanned++;
+        else deptAggMap[dKey].unscanned++;
+      });
+
+      var deptSummary = Object.keys(deptAggMap).map(function(k) {
+        var row = deptAggMap[k];
+        row.pctScanned = row.totalActive > 0 ? Math.round((row.scanned / row.totalActive) * 1000) / 10 : 0;
+        return row;
+      }).sort(function(a, b) {
+        return String(a.department).localeCompare(String(b.department));
+      });
+
+      var totalActive = list.length;
+      var totalScanned = scannedAll.length;
+      var totalUnscanned = unscannedAll.length;
+      var pctScanned = totalActive > 0 ? Math.round((totalScanned / totalActive) * 1000) / 10 : 0;
+      var pctUnscanned = totalActive > 0 ? Math.round((totalUnscanned / totalActive) * 1000) / 10 : 0;
+
+      var scannedList = (f.status === 'unscanned') ? [] : scannedAll;
+      var unscannedList = (f.status === 'scanned') ? [] : unscannedAll;
+
+      return {
+        filters: f,
+        date: raw.date || f.date,
+        generatedAt: raw.generatedAt || '',
+        summary: {
+          totalActive: totalActive,
+          totalScanned: totalScanned,
+          totalUnscanned: totalUnscanned,
+          pctScanned: pctScanned,
+          pctUnscanned: pctUnscanned
+        },
+        scannedAll: scannedAll,
+        unscannedAll: unscannedAll,
+        scannedList: scannedList,
+        unscannedList: unscannedList,
+        deptSummary: deptSummary
+      };
+    }
+
+    function renderMonitoringAvatarCell(emp) {
+      var rawPhoto = String((emp && emp.photoUrl) || '').trim();
+      if (!rawPhoto) {
+        return '<div class="mon-avatar-thumb" title="Belum ada foto"><i data-lucide="user" style="width:18px;height:18px;"></i></div>';
+      }
+      var urls = getDrivePhotoDisplayUrls(rawPhoto, 320);
+      return '<div class="mon-avatar-thumb is-clickable" onclick="openMonitoringPhoto(\'' + escapeHtml(emp.employeeId) + '\')" title="Klik untuk perbesar foto">' +
+        '<img src="' + escapeHtml(urls.primary) + '" alt="' + escapeHtml(emp.name) + '" referrerpolicy="no-referrer" onerror="handleDriveImgFallback(this, \'' + escapeHtml(urls.fallback) + '\', function(el){var p=el.parentNode;if(p){p.classList.remove(\'is-clickable\');p.onclick=null;p.innerHTML=\'<i data-lucide=\\\'user\\\' style=\\\'width:18px;height:18px;\\\'></i>\';refreshIcons();}})" />' +
+      '</div>';
+    }
+
+    function openMonitoringPhoto(empId) {
+      var list = (APP.monitoring && APP.monitoring.data && APP.monitoring.data.employees) || [];
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].employeeId === empId && list[i].photoUrl) {
+          openPhotoLightbox(list[i].photoUrl, false);
+          return;
+        }
+      }
+    }
+
+    function changeMonitoringPage(kind, page) {
+      var targetPage = Math.max(1, Number(page) || 1);
+      if (kind === 'scanned') APP.monitoring.scannedPage = targetPage;
+      else APP.monitoring.unscannedPage = targetPage;
+      renderScanMonitoringUI(false);
+    }
+
+    function renderMonitoringPagination(pagerId, kind, totalItems, currentPage, perPage) {
+      var pager = document.getElementById(pagerId);
+      if (!pager) return;
+      var totalPages = Math.max(1, Math.ceil(totalItems / perPage));
+      var safePage = Math.min(Math.max(1, currentPage), totalPages);
+      if (!totalItems) {
+        pager.innerHTML = '<span>Menampilkan 0 karyawan</span>';
+        return;
+      }
+      var startIdx = (safePage - 1) * perPage;
+      var endIdx = Math.min(startIdx + perPage, totalItems);
+      pager.innerHTML =
+        '<span>Menampilkan ' + (startIdx + 1) + ' - ' + endIdx + ' dari ' + totalItems + ' karyawan (Hal ' + safePage + '/' + totalPages + ')</span>' +
+        '<div class="pagination-btns">' +
+          '<button type="button" class="btn btn-outline btn-sm" ' + (safePage <= 1 ? 'disabled' : '') + ' onclick="changeMonitoringPage(\'' + kind + '\',' + (safePage - 1) + ')">Prev</button>' +
+          '<button type="button" class="btn btn-outline btn-sm" ' + (safePage >= totalPages ? 'disabled' : '') + ' onclick="changeMonitoringPage(\'' + kind + '\',' + (safePage + 1) + ')">Next</button>' +
+        '</div>';
+    }
+
+    function renderScanMonitoringUI(resetPages) {
+      if (resetPages) {
+        APP.monitoring.scannedPage = 1;
+        APP.monitoring.unscannedPage = 1;
+      }
+      var model = getFilteredMonitoringData();
+      var s = model.summary;
+
+      var metaEl = document.getElementById('monDateMetaInfo');
+      if (metaEl) {
+        var areaText = model.filters.area ? ('Area ' + (model.filters.area === 'OFFICE' ? 'Office' : 'Produksi')) : 'Semua Area';
+        var deptText = model.filters.dept ? ('Departemen ' + model.filters.dept) : 'Semua Departemen';
+        var syncText = model.generatedAt ? (' | Sinkron: ' + model.generatedAt) : '';
+        metaEl.textContent = 'Tanggal: ' + model.date + ' | Scope: ' + areaText + ', ' + deptText + syncText;
+      }
+
+      var statsGrid = document.getElementById('monStatsGrid');
+      if (statsGrid) {
+        var monCards = [
+          { label: 'Total Karyawan Aktif', value: s.totalActive, icon: 'users', cardBg: 'linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%)', iconColor: '#1d4ed8' },
+          { label: 'Sudah Scan', value: s.totalScanned, icon: 'check-circle-2', cardBg: 'linear-gradient(135deg,#16a34a 0%,#15803d 100%)', iconColor: '#15803d' },
+          { label: 'Belum Scan', value: s.totalUnscanned, icon: 'user-x', cardBg: 'linear-gradient(135deg,#ef4444 0%,#dc2626 100%)', iconColor: '#b91c1c' },
+          { label: 'Persentase Sudah Scan', value: s.pctScanned + '%', icon: 'percent', cardBg: 'linear-gradient(135deg,#06b6d4 0%,#0284c7 100%)', iconColor: '#0369a1' },
+          { label: 'Persentase Belum Scan', value: s.pctUnscanned + '%', icon: 'pie-chart', cardBg: 'linear-gradient(135deg,#8b5cf6 0%,#6d28d9 100%)', iconColor: '#6d28d9' }
+        ];
+        statsGrid.innerHTML = monCards.map(function(c) {
+          return '<div class="stat-card" style="--card-bg:' + c.cardBg + ';">' +
+            '<div class="stat-icon" style="color:' + c.iconColor + ';"><i data-lucide="' + c.icon + '" style="width:24px;height:24px;"></i></div>' +
+            '<div style="min-width:0;"><div class="stat-value">' + escapeHtml(String(c.value)) + '</div><div class="stat-label">' + escapeHtml(c.label) + '</div></div>' +
+          '</div>';
+        }).join('');
+      }
+
+      var pctEl = document.getElementById('monProgressPctText');
+      var barIn = document.getElementById('monProgressScannedBar');
+      var barOut = document.getElementById('monProgressUnscannedBar');
+      var legIn = document.getElementById('monLegendScanned');
+      var legOut = document.getElementById('monLegendUnscanned');
+      if (pctEl) pctEl.textContent = s.pctScanned + '% Sudah Scan | ' + s.pctUnscanned + '% Belum Scan';
+      if (barIn) barIn.style.width = s.pctScanned + '%';
+      if (barOut) barOut.style.width = s.pctUnscanned + '%';
+      if (legIn) legIn.innerHTML = '<span class="mon-legend-dot" style="background:#16a34a;"></span>Sudah Scan: ' + s.totalScanned + ' karyawan (' + s.pctScanned + '%)';
+      if (legOut) legOut.innerHTML = '<span class="mon-legend-dot" style="background:#ef4444;"></span>Belum Scan: ' + s.totalUnscanned + ' karyawan (' + s.pctUnscanned + '%)';
+
+      var activeTab = APP.monitoring.activeSubTab === 'unscanned' ? 'unscanned' : 'scanned';
+      var btnS = document.getElementById('monTabBtnScanned');
+      var btnU = document.getElementById('monTabBtnUnscanned');
+      var panelS = document.getElementById('monPanelScanned');
+      var panelU = document.getElementById('monPanelUnscanned');
+      if (btnS) btnS.className = 'mon-tab-btn' + (activeTab === 'scanned' ? ' active-scanned' : '');
+      if (btnU) btnU.className = 'mon-tab-btn' + (activeTab === 'unscanned' ? ' active-unscanned' : '');
+      if (panelS) panelS.classList.toggle('hidden', activeTab !== 'scanned');
+      if (panelU) panelU.classList.toggle('hidden', activeTab !== 'unscanned');
+
+      var cntS = document.getElementById('monTabCountScanned');
+      var cntU = document.getElementById('monTabCountUnscanned');
+      if (cntS) cntS.textContent = model.scannedList.length;
+      if (cntU) cntU.textContent = model.unscannedList.length;
+
+      var perPage = APP.monitoring.perPage || 25;
+
+      /* Render Tab Sudah Scan */
+      var scannedTotalPages = Math.max(1, Math.ceil(model.scannedList.length / perPage));
+      if (APP.monitoring.scannedPage > scannedTotalPages) APP.monitoring.scannedPage = scannedTotalPages;
+      var sStart = (APP.monitoring.scannedPage - 1) * perPage;
+      var sSlice = model.scannedList.slice(sStart, sStart + perPage);
+      var tbodyS = document.getElementById('monScannedBody');
+      if (tbodyS) {
+        if (!sSlice.length) {
+          tbodyS.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#64748b;padding:24px;">Tidak ada karyawan pada daftar Sudah Scan sesuai filter.</td></tr>';
+        } else {
+          tbodyS.innerHTML = sSlice.map(function(emp, idx) {
+            var areaBadge = emp.areaCode === 'OFFICE'
+              ? '<span class="badge badge-blue">Office</span>'
+              : '<span class="badge badge-indigo">Produksi</span>';
+            var timeLabel = emp.lastScanTime || emp.lastScanTimestamp || '-';
+            var gateNote = emp.lastGateName ? ('<div style="font-size:11px;color:#64748b;margin-top:2px;">' + escapeHtml(emp.lastGateName) + (emp.lastScanType ? ' (' + escapeHtml(emp.lastScanType) + ')' : '') + '</div>') : '';
+            return '<tr>' +
+              '<td class="td-nowrap">' + (sStart + idx + 1) + '</td>' +
+              '<td>' + renderMonitoringAvatarCell(emp) + '</td>' +
+              '<td><strong>' + escapeHtml(emp.name) + '</strong></td>' +
+              '<td class="td-nowrap">' + escapeHtml(emp.nik) + '</td>' +
+              '<td>' + escapeHtml(emp.department) + '</td>' +
+              '<td class="td-nowrap">' + areaBadge + '</td>' +
+              '<td class="td-nowrap"><strong>' + escapeHtml(timeLabel) + '</strong>' + gateNote + '</td>' +
+              '<td class="td-nowrap"><span class="badge badge-green"><i data-lucide="check-circle-2" style="width:12px;height:12px;"></i> Sudah Scan</span></td>' +
+              '</tr>';
+          }).join('');
+        }
+      }
+      renderMonitoringPagination('monScannedPager', 'scanned', model.scannedList.length, APP.monitoring.scannedPage, perPage);
+
+      /* Render Tab Belum Scan */
+      var unscannedTotalPages = Math.max(1, Math.ceil(model.unscannedList.length / perPage));
+      if (APP.monitoring.unscannedPage > unscannedTotalPages) APP.monitoring.unscannedPage = unscannedTotalPages;
+      var uStart = (APP.monitoring.unscannedPage - 1) * perPage;
+      var uSlice = model.unscannedList.slice(uStart, uStart + perPage);
+      var tbodyU = document.getElementById('monUnscannedBody');
+      if (tbodyU) {
+        if (!uSlice.length) {
+          tbodyU.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#64748b;padding:24px;">Tidak ada karyawan pada daftar Belum Scan sesuai filter.</td></tr>';
+        } else {
+          tbodyU.innerHTML = uSlice.map(function(emp, idx) {
+            var areaBadge = emp.areaCode === 'OFFICE'
+              ? '<span class="badge badge-blue">Office</span>'
+              : '<span class="badge badge-indigo">Produksi</span>';
+            return '<tr>' +
+              '<td class="td-nowrap">' + (uStart + idx + 1) + '</td>' +
+              '<td>' + renderMonitoringAvatarCell(emp) + '</td>' +
+              '<td><strong>' + escapeHtml(emp.name) + '</strong></td>' +
+              '<td class="td-nowrap">' + escapeHtml(emp.nik) + '</td>' +
+              '<td>' + escapeHtml(emp.department) + '</td>' +
+              '<td class="td-nowrap">' + areaBadge + '</td>' +
+              '<td class="td-nowrap"><span class="badge badge-red"><i data-lucide="x-circle" style="width:12px;height:12px;"></i> Belum Scan</span></td>' +
+              '</tr>';
+          }).join('');
+        }
+      }
+      renderMonitoringPagination('monUnscannedPager', 'unscanned', model.unscannedList.length, APP.monitoring.unscannedPage, perPage);
+
+      /* Render Rekap Departemen */
+      var deptMeta = document.getElementById('monDeptSummaryMeta');
+      if (deptMeta) {
+        deptMeta.textContent = model.deptSummary.length + ' Departemen | Total Aktif: ' + s.totalActive + ' Karyawan';
+      }
+      var deptTbody = document.getElementById('monDeptSummaryBody');
+      if (deptTbody) {
+        if (!model.deptSummary.length) {
+          deptTbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#64748b;padding:22px;">Tidak ada data departemen sesuai filter.</td></tr>';
+        } else {
+          deptTbody.innerHTML = model.deptSummary.map(function(d) {
+            var areaBadge = d.area === 'Office'
+              ? '<span class="badge badge-blue">Office</span>'
+              : '<span class="badge badge-indigo">Produksi</span>';
+            return '<tr>' +
+              '<td><strong>' + escapeHtml(d.department) + '</strong></td>' +
+              '<td class="td-nowrap">' + areaBadge + '</td>' +
+              '<td class="td-nowrap"><strong>' + d.totalActive + '</strong></td>' +
+              '<td class="td-nowrap"><span class="badge badge-green">' + d.scanned + '</span></td>' +
+              '<td class="td-nowrap"><span class="badge badge-red">' + d.unscanned + '</span></td>' +
+              '<td class="td-nowrap">' +
+                '<span class="mon-mini-bar"><span class="mon-mini-bar-fill" style="width:' + d.pctScanned + '%;"></span></span>' +
+                '<strong>' + d.pctScanned + '%</strong>' +
+              '</td>' +
+              '</tr>';
+          }).join('');
+        }
+      }
+
+      renderMonitoringDeptChart(model.deptSummary);
+      refreshIcons();
+    }
+
+    function renderMonitoringDeptChart(deptRows) {
+      var canvas = document.getElementById('monDeptChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      if (APP.charts.monDept) {
+        APP.charts.monDept.destroy();
+        APP.charts.monDept = null;
+      }
+      var rows = deptRows && deptRows.length ? deptRows : [{ department: 'Belum ada data', scanned: 0, unscanned: 0 }];
+      var ctx = canvas.getContext('2d');
+      APP.charts.monDept = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: rows.map(function(r) { return r.department; }),
+          datasets: [
+            { label: 'Sudah Scan', data: rows.map(function(r) { return r.scanned; }), backgroundColor: '#16a34a', borderRadius: 6 },
+            { label: 'Belum Scan', data: rows.map(function(r) { return r.unscanned; }), backgroundColor: '#ef4444', borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+        }
+      });
+    }
+
+    function buildMonitoringExcelDocument(model, mode) {
+      var f = model.filters || {};
+      var dateStr = model.date || getLocalTodayIsoDate();
+      var areaLbl = f.area ? (f.area === 'OFFICE' ? 'Office' : 'Produksi') : 'Semua Area';
+      var deptLbl = f.dept || 'Semua Departemen';
+      var searchLbl = f.search || '-';
+      var safeCell = function(val, isText) {
+        var style = isText ? ' style="mso-number-format:\'\\@\';"' : '';
+        return '<td' + style + '>' + escapeHtml(val) + '</td>';
+      };
+
+      var html = '<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8">' +
+        '<style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;}table{border-collapse:collapse;margin-bottom:18px;}th,td{border:1px solid #cbd5e1;padding:6px 10px;}th{background:#0f172a;color:#ffffff;font-weight:bold;text-align:left;}h2{color:#0f172a;margin:0 0 6px;}h3{color:#1e3a8a;margin:14px 0 6px;}</style>' +
+        '</head><body>';
+      html += '<h2>MONITORING SCAN KARYAWAN - ' + escapeHtml((APP.branding && APP.branding.companyName) || 'PT. Handal Indonesia Motor') + '</h2>';
+      html += '<p>Tanggal: <b>' + escapeHtml(dateStr) + '</b> | Area: <b>' + escapeHtml(areaLbl) + '</b> | Departemen: <b>' + escapeHtml(deptLbl) + '</b> | Pencarian: <b>' + escapeHtml(searchLbl) + '</b></p>';
+
+      if (mode === 'scanned') {
+        html += '<h3>Daftar Karyawan Sudah Scan (' + model.scannedList.length + ' karyawan)</h3><table><thead><tr>' +
+          '<th>No</th><th>NIP</th><th>Nama Karyawan</th><th>Departemen</th><th>Area</th><th>Waktu Scan Terakhir</th><th>Lokasi Gate</th><th>Petugas</th><th>Status Scan</th>' +
+          '</tr></thead><tbody>';
+        html += model.scannedList.map(function(emp, idx) {
+          return '<tr>' +
+            safeCell(idx + 1, false) +
+            safeCell(emp.nik, true) +
+            safeCell(emp.name, false) +
+            safeCell(emp.department, false) +
+            safeCell(emp.area, false) +
+            safeCell(emp.lastScanTimestamp || emp.lastScanTime || '-', true) +
+            safeCell(emp.lastGateName || '-', false) +
+            safeCell(emp.lastOfficerName || '-', false) +
+            '<td style="background:#dcfce7;color:#15803d;font-weight:bold;">Sudah Scan</td>' +
+            '</tr>';
+        }).join('');
+        html += '</tbody></table>';
+      } else if (mode === 'unscanned') {
+        html += '<h3>Daftar Karyawan Belum Scan (' + model.unscannedList.length + ' karyawan)</h3><table><thead><tr>' +
+          '<th>No</th><th>NIP</th><th>Nama Karyawan</th><th>Departemen</th><th>Area</th><th>Status Scan</th>' +
+          '</tr></thead><tbody>';
+        html += model.unscannedList.map(function(emp, idx) {
+          return '<tr>' +
+            safeCell(idx + 1, false) +
+            safeCell(emp.nik, true) +
+            safeCell(emp.name, false) +
+            safeCell(emp.department, false) +
+            safeCell(emp.area, false) +
+            '<td style="background:#fee2e2;color:#b91c1c;font-weight:bold;">Belum Scan</td>' +
+            '</tr>';
+        }).join('');
+        html += '</tbody></table>';
+      } else {
+        var s = model.summary;
+        html += '<h3>1. Ringkasan Monitoring</h3><table><thead><tr>' +
+          '<th>Total Karyawan Aktif</th><th>Sudah Scan</th><th>Belum Scan</th><th>Persentase Sudah Scan</th><th>Persentase Belum Scan</th>' +
+          '</tr></thead><tbody><tr>' +
+          safeCell(s.totalActive, false) +
+          safeCell(s.totalScanned, false) +
+          safeCell(s.totalUnscanned, false) +
+          safeCell(s.pctScanned + '%', false) +
+          safeCell(s.pctUnscanned + '%', false) +
+          '</tr></tbody></table>';
+
+        html += '<h3>2. Rekapitulasi Scan per Departemen</h3><table><thead><tr>' +
+          '<th>Nama Departemen</th><th>Area</th><th>Total Karyawan Aktif</th><th>Sudah Scan</th><th>Belum Scan</th><th>Persentase Scan</th>' +
+          '</tr></thead><tbody>';
+        html += model.deptSummary.map(function(d) {
+          return '<tr>' +
+            safeCell(d.department, false) +
+            safeCell(d.area, false) +
+            safeCell(d.totalActive, false) +
+            safeCell(d.scanned, false) +
+            safeCell(d.unscanned, false) +
+            safeCell(d.pctScanned + '%', false) +
+            '</tr>';
+        }).join('');
+        html += '</tbody></table>';
+
+        html += '<h3>3. Detail Seluruh Karyawan Aktif</h3><table><thead><tr>' +
+          '<th>No</th><th>NIP</th><th>Nama Karyawan</th><th>Departemen</th><th>Area</th><th>Waktu Scan Terakhir</th><th>Status Scan</th>' +
+          '</tr></thead><tbody>';
+        var detailRows = [];
+        if (f.status !== 'unscanned') detailRows = detailRows.concat(model.scannedList);
+        if (f.status !== 'scanned') detailRows = detailRows.concat(model.unscannedList);
+        html += detailRows.map(function(emp, idx) {
+          var badgeStyle = emp.hasScanned ? 'background:#dcfce7;color:#15803d;font-weight:bold;' : 'background:#fee2e2;color:#b91c1c;font-weight:bold;';
+          return '<tr>' +
+            safeCell(idx + 1, false) +
+            safeCell(emp.nik, true) +
+            safeCell(emp.name, false) +
+            safeCell(emp.department, false) +
+            safeCell(emp.area, false) +
+            safeCell(emp.hasScanned ? (emp.lastScanTimestamp || emp.lastScanTime || '-') : '-', true) +
+            '<td style="' + badgeStyle + '">' + (emp.hasScanned ? 'Sudah Scan' : 'Belum Scan') + '</td>' +
+            '</tr>';
+        }).join('');
+        html += '</tbody></table>';
+      }
+
+      html += '</body></html>';
+      return html;
+    }
+
+    function exportMonitoringExcel(mode) {
+      if (!APP.monitoring || !APP.monitoring.data) {
+        showToast('Data monitoring belum dimuat.', 'error');
+        return;
+      }
+      var model = getFilteredMonitoringData();
+      if (mode === 'scanned' && !model.scannedList.length) {
+        showToast('Tidak ada data karyawan Sudah Scan untuk diekspor.', 'error');
+        return;
+      }
+      if (mode === 'unscanned' && !model.unscannedList.length) {
+        showToast('Tidak ada data karyawan Belum Scan untuk diekspor.', 'error');
+        return;
+      }
+      if (mode === 'all' && !model.summary.totalActive) {
+        showToast('Tidak ada data monitoring untuk diekspor.', 'error');
+        return;
+      }
+      var htmlDoc = buildMonitoringExcelDocument(model, mode);
+      var suffix = mode === 'scanned' ? 'Sudah_Scan' : (mode === 'unscanned' ? 'Belum_Scan' : 'Seluruh_Rekap');
+      downloadBlob('\uFEFF' + htmlDoc, 'Monitoring_Scan_' + suffix + '_' + model.date + '.xls', 'application/vnd.ms-excel;charset=utf-8;');
+      showToast('File Excel Monitoring (' + suffix.replace('_', ' ') + ') berhasil diunduh.', 'success');
     }
 
     /* ============================================================================
