@@ -2196,6 +2196,88 @@
       border-radius: 999px;
     }
 
+    /* Aesthetic Scan Validating, Harmonic Sound Toggle & Voice Equalizer Pill */
+    .scan-validating-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+      border: 2px solid #93c5fd;
+      border-radius: 18px;
+      padding: 30px 18px;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.14);
+      animation: popIn 0.16s ease-out;
+    }
+    .scan-pulse-ring {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45);
+      animation: scanPulseWave 1.15s infinite;
+    }
+    @keyframes scanPulseWave {
+      0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45); transform: scale(0.97); }
+      70% { box-shadow: 0 0 0 16px rgba(37, 99, 235, 0); transform: scale(1.03); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); transform: scale(0.97); }
+    }
+    .scan-voice-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 2px auto 8px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .scan-voice-pill.is-ok {
+      background: rgba(22, 163, 74, 0.13);
+      color: #15803d;
+      border: 1px solid rgba(22, 163, 74, 0.35);
+    }
+    .scan-voice-pill.is-denied {
+      background: rgba(220, 38, 38, 0.12);
+      color: #b91c1c;
+      border: 1px solid rgba(220, 38, 38, 0.32);
+    }
+    .scan-eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 12px;
+    }
+    .scan-eq-bars span {
+      display: inline-block;
+      width: 2.5px;
+      border-radius: 999px;
+      background: currentColor;
+      animation: scanEqBounce 0.75s ease-in-out infinite;
+    }
+    .scan-eq-bars span:nth-child(1) { height: 6px; animation-delay: 0s; }
+    .scan-eq-bars span:nth-child(2) { height: 11px; animation-delay: 0.15s; }
+    .scan-eq-bars span:nth-child(3) { height: 7px; animation-delay: 0.3s; }
+    @keyframes scanEqBounce {
+      0%, 100% { transform: scaleY(0.5); opacity: 0.7; }
+      50% { transform: scaleY(1.05); opacity: 1; }
+    }
+    .btn-sound-on {
+      background: #ecfdf5;
+      color: #15803d;
+      border-color: #86efac;
+    }
+    .btn-sound-off {
+      background: #f1f5f9;
+      color: #64748b;
+      border-color: #cbd5e1;
+    }
+
     /* ============================================================================
      * VERCEL NATIVE RESPONSIVE & PERFORMANCE ENHANCEMENTS
      * ============================================================================ */
@@ -3565,6 +3647,9 @@
           <button type="button" class="btn btn-outline btn-sm" id="btnRestartCam" onclick="startQrCamera(true)">
             <i data-lucide="video" style="width:15px;height:15px;"></i> Kamera Live
           </button>
+          <button type="button" class="btn btn-sm btn-sound-on" id="btnScanSoundToggle" onclick="toggleScanSound()" title="Suara Notifikasi Scan">
+            <i data-lucide="volume-2" style="width:15px;height:15px;"></i><span>Suara ON</span>
+          </button>
         </div>
       </div>
 
@@ -4049,6 +4134,12 @@
         cameras: [],
         selectedCameraId: '',
         autoResetTimer: null
+      },
+      audio: {
+        ctx: null,
+        voice: null,
+        enabled: true,
+        unlocked: false
       }
     };
 
@@ -4490,6 +4581,17 @@
         window.__egateProfileMenuOutsideBound = true;
         document.addEventListener('click', function() {
           closeAllHeaderProfileMenus();
+        });
+      }
+      try {
+        APP.audio.enabled = localStorage.getItem('egate_scan_sound_enabled') !== 'false';
+      } catch (eAud) {
+        APP.audio.enabled = true;
+      }
+      if (!window.__egateAudioUnlockBound) {
+        window.__egateAudioUnlockBound = true;
+        ['pointerdown', 'click'].forEach(function(evtName) {
+          document.addEventListener(evtName, unlockScanAudio, { passive: true });
         });
       }
       initApp();
@@ -8713,6 +8815,8 @@
         APP.scanner.scanType = 'IN';
       }
       setScanType(APP.scanner.scanType);
+      syncScanSoundButton();
+      unlockScanAudio();
       refreshIcons();
     }
 
@@ -9186,8 +9290,9 @@
         '</div>\n</div>\n' +
         '<script>\n' +
         'var GAS_URL=' + safeUrlJson + ';document.getElementById("sysTitle").textContent=' + safeSysJson + ';document.getElementById("compTitle").textContent=' + safeCompJson + ';\n' +
-        'var TOKEN=localStorage.getItem("egate_live_tok")||"";var QR=null;var BUSY=false;var LAST="";var LAST_T=0;var RES_TIMER=null;var CUR_FULL_PHOTO="";var CUR_FB_PHOTO="";\n' +
+        'var TOKEN=localStorage.getItem("egate_live_tok")||"";var QR=null;var BUSY=false;var LAST="";var LAST_T=0;var RES_TIMER=null;var CUR_FULL_PHOTO="";var CUR_FB_PHOTO="";var LIVE_ACTX=null;\n' +
         'function api(action,args){return fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:action,args:args||[]})}).then(function(r){return r.json()}).then(function(d){if(!d||!d.ok)throw new Error((d&&d.error)||"Error");return d.result});}\n' +
+        'function liveBeepVoice(ok){try{var Ctx=window.AudioContext||window.webkitAudioContext;if(Ctx){if(!LIVE_ACTX)LIVE_ACTX=new Ctx();if(LIVE_ACTX.state==="suspended")LIVE_ACTX.resume().catch(function(){});var notes=ok?[1046.5,1318.5,1568]:[440,329.6];var t0=LIVE_ACTX.currentTime;notes.forEach(function(f,i){var o=LIVE_ACTX.createOscillator(),g=LIVE_ACTX.createGain();o.type=ok?"sine":"triangle";o.frequency.value=f;var st=t0+i*0.065;g.gain.setValueAtTime(0.001,st);g.gain.linearRampToValueAtTime(0.14,st+0.015);g.gain.exponentialRampToValueAtTime(0.001,st+0.14);o.connect(g);g.connect(LIVE_ACTX.destination);o.start(st);o.stop(st+0.15);});}}catch(e){}try{if("speechSynthesis" in window&&typeof SpeechSynthesisUtterance==="function"){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(ok?"Thank you":"Duplicate");u.lang="en-US";u.rate=ok?1.02:0.98;u.pitch=ok?1.06:0.98;setTimeout(function(){try{window.speechSynthesis.speak(u);}catch(e2){}},100);}}catch(e){}}\n' +
         'document.getElementById("fLogin").onsubmit=function(e){e.preventDefault();document.getElementById("lErr").textContent="Memproses...";api("authenticateUser",[document.getElementById("u").value.trim(),document.getElementById("p").value,""]).then(function(r){TOKEN=r.token;localStorage.setItem("egate_live_tok",TOKEN);openScanUI();}).catch(function(err){document.getElementById("lErr").textContent=err.message;});};\n' +
         'function doLogout(){localStorage.removeItem("egate_live_tok");TOKEN="";if(QR){try{QR.stop();}catch(e){}}document.getElementById("scanBox").classList.add("hidden");document.getElementById("loginBox").classList.remove("hidden");}\n' +
         'function openScanUI(){document.getElementById("loginBox").classList.add("hidden");document.getElementById("scanBox").classList.remove("hidden");startLiveCam(null);api("getOfficerDashboardData",[TOKEN]).then(function(d){var usr=d.user||d.officer||{};document.getElementById("uName").textContent=usr.fullName||"Petugas";document.getElementById("gName").textContent=usr.gateName||"Gate";var gs=document.getElementById("gateSel");gs.innerHTML=(d.activeGates||[]).map(function(g){return "<option value=\\""+g.GateID+"\\">"+g.GateName+"</option>";}).join("");if(usr.gateId)gs.value=usr.gateId;initCams();}).catch(function(){doLogout();});}\n' +
@@ -9197,7 +9302,7 @@
         'function onDecoded(txt){var now=Date.now();if(BUSY)return;if(txt===LAST&&(now-LAST_T)<3500)return;BUSY=true;LAST=txt;LAST_T=now;if(QR){try{QR.pause(true);}catch(e){}}var gid=document.getElementById("gateSel").value;var tp=document.getElementById("typeSel").value;api("validateQRAccess",[TOKEN,{qrToken:txt,scanType:tp,gateId:gid}]).then(showRes).catch(function(err){alert(err.message);nextScan();});}\n' +
         'function openLivePhotoZoom(){if(!CUR_FULL_PHOTO)return;if(RES_TIMER){clearTimeout(RES_TIMER);RES_TIMER=null;}var ov=document.getElementById("livePhotoOv");if(!ov){ov=document.createElement("div");ov.id="livePhotoOv";ov.style.cssText="position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,0.94);display:flex;align-items:center;justify-content:center;padding:12px;";ov.onclick=closeLivePhotoZoom;ov.innerHTML="<button type=\\"button\\" onclick=\\"event.stopPropagation();closeLivePhotoZoom()\\" style=\\"position:fixed;top:14px;right:14px;z-index:10001;width:40px;height:40px;border-radius:999px;border:1px solid rgba(255,255,255,0.3);background:rgba(15,23,42,0.85);color:#fff;font-size:20px;cursor:pointer;\\">&times;</button><img id=\\"livePhotoOvImg\\" referrerpolicy=\\"no-referrer\\" onclick=\\"event.stopPropagation()\\" style=\\"max-width:94vw;max-height:88vh;object-fit:contain;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,0.65);\\" />";document.body.appendChild(ov);}var im=document.getElementById("livePhotoOvImg");delete im.dataset.fbt;im.style.width="";im.style.height="";im.onload=function(){var nw=this.naturalWidth||0,nh=this.naturalHeight||0;if(nw&&nh){var r=Math.min((window.innerWidth*0.94)/nw,(window.innerHeight*0.88)/nh);this.style.width=Math.round(nw*r)+"px";this.style.height=Math.round(nh*r)+"px";}};im.onerror=function(){if(CUR_FB_PHOTO&&!this.dataset.fbt){this.dataset.fbt="1";this.src=CUR_FB_PHOTO;}};im.src=CUR_FULL_PHOTO;ov.style.display="flex";}\n' +
         'function closeLivePhotoZoom(){var ov=document.getElementById("livePhotoOv");if(ov)ov.style.display="none";if(BUSY&&!document.getElementById("resCard").classList.contains("hidden")){RES_TIMER=setTimeout(nextScan,2400);}}\n' +
-        'function showRes(res){if(RES_TIMER){clearTimeout(RES_TIMER);RES_TIMER=null;}var ok=res.result==="GRANTED";var c=document.getElementById("resCard");document.getElementById("reader").classList.add("hidden");c.classList.remove("hidden");c.style.background=ok?"#dcfce7":"#fee2e2";c.style.border="2px solid "+(ok?"#16a34a":"#dc2626");var anim=ok?"<svg viewBox=\\"0 0 52 52\\" style=\\"width:46px;height:46px;flex-shrink:0;\\"><circle cx=\\"26\\" cy=\\"26\\" r=\\"24\\" fill=\\"none\\" stroke=\\"#16a34a\\" stroke-width=\\"4\\"/><path d=\\"M15 27 L23 34 L38 18\\" fill=\\"none\\" stroke=\\"#16a34a\\" stroke-width=\\"5\\" stroke-linecap=\\"round\\" stroke-linejoin=\\"round\\"/></svg>":"<svg viewBox=\\"0 0 52 52\\" style=\\"width:46px;height:46px;flex-shrink:0;\\"><circle cx=\\"26\\" cy=\\"26\\" r=\\"24\\" fill=\\"none\\" stroke=\\"#dc2626\\" stroke-width=\\"4\\"/><path d=\\"M17 17 L35 35 M35 17 L17 35\\" fill=\\"none\\" stroke=\\"#dc2626\\" stroke-width=\\"5\\" stroke-linecap=\\"round\\"/></svg>";var directData=(ok&&res.employee&&res.employee.photoDataUrl)?String(res.employee.photoDataUrl):"";var rawPhoto=(ok&&res.employee&&res.employee.photoUrl)?String(res.employee.photoUrl):"";var mId=rawPhoto&&(/drive\\.google\\.com|drive\\.usercontent\\.google\\.com|docs\\.google\\.com/i.test(rawPhoto)?(rawPhoto.match(/\\/d\\/([a-zA-Z0-9_-]+)/)||rawPhoto.match(/[?&]id=([a-zA-Z0-9_-]+)/)):rawPhoto.match(/\\.googleusercontent\\.com\\/(?:u\\/\\d+\\/)?d\\/([a-zA-Z0-9_-]+)/i));var fId=(mId&&mId[1])?mId[1]:"";var upG=function(u,tk){return u.replace(/=([swh]\\d+[^/?#&]*)/i,"="+tk).replace(/\\/([swh]\\d+(?:-[a-z0-9]+)*)\\//gi,"/"+tk+"/").replace(/([?&]sz=)[^&#]+/i,"$1w2048");};var hiPhoto=directData||(fId?("https://lh3.googleusercontent.com/d/"+fId):(rawPhoto?upG(rawPhoto,"s1600"):""));var fbPhoto=fId?("https://drive.google.com/thumbnail?id="+fId+"&sz=w2048"):rawPhoto;CUR_FULL_PHOTO=directData||(fId?("https://lh3.googleusercontent.com/d/"+fId):(rawPhoto?upG(rawPhoto,"s0"):""));CUR_FB_PHOTO=fId?("https://drive.google.com/thumbnail?id="+fId+"&sz=w2048"):rawPhoto;var img=hiPhoto?"<div onclick=\\"openLivePhotoZoom()\\" style=\\"display:inline-block;position:relative;cursor:zoom-in;margin:8px auto;\\"><img src=\\""+hiPhoto+"\\" referrerpolicy=\\"no-referrer\\" data-fb=\\""+fbPhoto+"\\" style=\\"width:220px;height:220px;object-fit:cover;object-position:center 18%;border-radius:16px;border:4px solid #fff;box-shadow:0 8px 22px rgba(0,0,0,0.2);display:block;\\" onerror=\\"var f=this.getAttribute(\'data-fb\');if(f&&!this.dataset.fbt&&this.src!==f){this.dataset.fbt=\'1\';this.src=f;}else{this.parentNode.style.display=\'none\';}\\"/><span style=\\"position:absolute;right:8px;bottom:8px;background:rgba(15,23,42,0.72);color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;\\">Perbesar</span></div>":"";c.innerHTML="<div style=\\"display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:6px;text-align:left;\\">"+anim+"<div><h2 style=\\"font-size:19px;line-height:1.15;color:"+(ok?"#15803d":"#b91c1c")+"\\">"+(ok?"AKSES DITERIMA":"AKSES DITOLAK")+"</h2><p style=\\"margin:2px 0 0;font-size:12.5px;font-weight:700;color:"+(ok?"#15803d":"#b91c1c")+";\\">"+res.remarks+"</p></div></div>"+img+(res.employee?"<p style=\\"font-size:12.5px;margin:6px 0 4px;background:rgba(255,255,255,0.92);padding:7px 10px;border-radius:10px;\\"><b>"+res.employee.name+"</b><br/><span style=\\"font-size:11.5px;color:#334155;\\">NIP: "+res.employee.nik+" | "+res.employee.department+(res.employee.position?" | "+res.employee.position:"")+"</span></p>":"")+"<p style=\\"font-size:11px;color:#475569;margin:6px 0 0;\\">"+res.timestamp+" | "+res.gateName+" • Lanjut scan otomatis...</p>";RES_TIMER=setTimeout(nextScan,2400);}\n' +
+        'function showRes(res){if(RES_TIMER){clearTimeout(RES_TIMER);RES_TIMER=null;}var ok=res.result==="GRANTED";liveBeepVoice(ok);var c=document.getElementById("resCard");document.getElementById("reader").classList.add("hidden");c.classList.remove("hidden");c.style.background=ok?"#dcfce7":"#fee2e2";c.style.border="2px solid "+(ok?"#16a34a":"#dc2626");var anim=ok?"<svg viewBox=\\"0 0 52 52\\" style=\\"width:46px;height:46px;flex-shrink:0;\\"><circle cx=\\"26\\" cy=\\"26\\" r=\\"24\\" fill=\\"none\\" stroke=\\"#16a34a\\" stroke-width=\\"4\\"/><path d=\\"M15 27 L23 34 L38 18\\" fill=\\"none\\" stroke=\\"#16a34a\\" stroke-width=\\"5\\" stroke-linecap=\\"round\\" stroke-linejoin=\\"round\\"/></svg>":"<svg viewBox=\\"0 0 52 52\\" style=\\"width:46px;height:46px;flex-shrink:0;\\"><circle cx=\\"26\\" cy=\\"26\\" r=\\"24\\" fill=\\"none\\" stroke=\\"#dc2626\\" stroke-width=\\"4\\"/><path d=\\"M17 17 L35 35 M35 17 L17 35\\" fill=\\"none\\" stroke=\\"#dc2626\\" stroke-width=\\"5\\" stroke-linecap=\\"round\\"/></svg>";var directData=(ok&&res.employee&&res.employee.photoDataUrl)?String(res.employee.photoDataUrl):"";var rawPhoto=(ok&&res.employee&&res.employee.photoUrl)?String(res.employee.photoUrl):"";var mId=rawPhoto&&(/drive\\.google\\.com|drive\\.usercontent\\.google\\.com|docs\\.google\\.com/i.test(rawPhoto)?(rawPhoto.match(/\\/d\\/([a-zA-Z0-9_-]+)/)||rawPhoto.match(/[?&]id=([a-zA-Z0-9_-]+)/)):rawPhoto.match(/\\.googleusercontent\\.com\\/(?:u\\/\\d+\\/)?d\\/([a-zA-Z0-9_-]+)/i));var fId=(mId&&mId[1])?mId[1]:"";var upG=function(u,tk){return u.replace(/=([swh]\\d+[^/?#&]*)/i,"="+tk).replace(/\\/([swh]\\d+(?:-[a-z0-9]+)*)\\//gi,"/"+tk+"/").replace(/([?&]sz=)[^&#]+/i,"$1w2048");};var hiPhoto=directData||(fId?("https://lh3.googleusercontent.com/d/"+fId):(rawPhoto?upG(rawPhoto,"s1600"):""));var fbPhoto=fId?("https://drive.google.com/thumbnail?id="+fId+"&sz=w2048"):rawPhoto;CUR_FULL_PHOTO=directData||(fId?("https://lh3.googleusercontent.com/d/"+fId):(rawPhoto?upG(rawPhoto,"s0"):""));CUR_FB_PHOTO=fId?("https://drive.google.com/thumbnail?id="+fId+"&sz=w2048"):rawPhoto;var img=hiPhoto?"<div onclick=\\"openLivePhotoZoom()\\" style=\\"display:inline-block;position:relative;cursor:zoom-in;margin:8px auto;\\"><img src=\\""+hiPhoto+"\\" referrerpolicy=\\"no-referrer\\" data-fb=\\""+fbPhoto+"\\" style=\\"width:220px;height:220px;object-fit:cover;object-position:center 18%;border-radius:16px;border:4px solid #fff;box-shadow:0 8px 22px rgba(0,0,0,0.2);display:block;\\" onerror=\\"var f=this.getAttribute(\'data-fb\');if(f&&!this.dataset.fbt&&this.src!==f){this.dataset.fbt=\'1\';this.src=f;}else{this.parentNode.style.display=\'none\';}\\"/><span style=\\"position:absolute;right:8px;bottom:8px;background:rgba(15,23,42,0.72);color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;\\">Perbesar</span></div>":"";c.innerHTML="<div style=\\"display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:6px;text-align:left;\\">"+anim+"<div><h2 style=\\"font-size:19px;line-height:1.15;color:"+(ok?"#15803d":"#b91c1c")+"\\">"+(ok?"AKSES DITERIMA":"AKSES DITOLAK")+"</h2><p style=\\"margin:2px 0 0;font-size:12.5px;font-weight:700;color:"+(ok?"#15803d":"#b91c1c")+";\\">"+res.remarks+"</p></div></div>"+img+(res.employee?"<p style=\\"font-size:12.5px;margin:6px 0 4px;background:rgba(255,255,255,0.92);padding:7px 10px;border-radius:10px;\\"><b>"+res.employee.name+"</b><br/><span style=\\"font-size:11.5px;color:#334155;\\">NIP: "+res.employee.nik+" | "+res.employee.department+(res.employee.position?" | "+res.employee.position:"")+"</span></p>":"")+"<p style=\\"font-size:11px;color:#475569;margin:6px 0 0;\\">"+res.timestamp+" | "+res.gateName+" • Lanjut scan otomatis...</p>";RES_TIMER=setTimeout(nextScan,2400);}\n' +
         'function nextScan(){if(RES_TIMER){clearTimeout(RES_TIMER);RES_TIMER=null;}closeLivePhotoZoom();document.getElementById("resCard").classList.add("hidden");document.getElementById("reader").classList.remove("hidden");BUSY=false;LAST_T=Date.now();if(QR){try{QR.resume();}catch(e){initCams();}}}\n' +
         'if(TOKEN){api("validateSession",[TOKEN]).then(function(r){if(r&&r.valid)openScanUI();else doLogout();}).catch(doLogout);}\n' +
         '</scr' + 'ipt>\n</body>\n</html>';
@@ -9517,7 +9622,24 @@
       processQrValidation(tok);
     }
 
+    function showScanValidatingState() {
+      var camWrap = document.getElementById('scannerCameraWrap');
+      var container = document.getElementById('scanResultContainer');
+      if (!container) return;
+      if (camWrap) camWrap.classList.add('hidden');
+      container.classList.remove('hidden');
+      container.innerHTML =
+        '<div class="scan-validating-card">' +
+          '<div class="scan-pulse-ring"><i data-lucide="scan-line" style="width:28px;height:28px;"></i></div>' +
+          '<div style="font-size:16px;font-weight:800;color:#1e3a8a;">Memvalidasi QR Karyawan...</div>' +
+          '<div style="font-size:12px;color:#64748b;margin-top:4px;">Memeriksa status aktif &amp; riwayat scan harian</div>' +
+        '</div>';
+      refreshIcons();
+    }
+
     function processQrValidation(qrToken) {
+      unlockScanAudio();
+      showScanValidatingState();
       var gateId = APP.user.gateId;
       if (APP.activeAdminTab === 'adminScanner') {
         var sel = document.getElementById('adminScannerGateSelect');
@@ -9528,12 +9650,19 @@
         qrToken: qrToken,
         scanType: APP.scanner.scanType,
         gateId: gateId
-      }], { loadingText: 'Memvalidasi QR Karyawan...' })
+      }], { silent: true })
         .then(function(res) {
-          playScanBeep(res.result === 'GRANTED');
+          playScanFeedback(res.result === 'GRANTED');
           renderScanResultCard(res);
         })
         .catch(function() {
+          var camWrap = document.getElementById('scannerCameraWrap');
+          var container = document.getElementById('scanResultContainer');
+          if (container) {
+            container.classList.add('hidden');
+            container.innerHTML = '';
+          }
+          if (camWrap) camWrap.classList.remove('hidden');
           APP.scanner.isProcessing = false;
           if (APP.scanner.instance) {
             try { APP.scanner.instance.resume(); } catch (e) {}
@@ -9670,6 +9799,12 @@
         '</div>';
       }
 
+      var voicePillHtml = '<div class="scan-voice-pill ' + (ok ? 'is-ok' : 'is-denied') + '">' +
+        '<span class="scan-eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>' +
+        '<i data-lucide="' + (ok ? 'volume-2' : 'alert-triangle') + '" style="width:13px;height:13px;"></i>' +
+        '<span>' + (ok ? 'Thank you' : 'Duplicate') + '</span>' +
+      '</div>';
+
       var html = '<div id="scanResultCardInner" class="scan-result-card ' + (ok ? 'scan-result-granted' : 'scan-result-denied') + '">' +
         '<div class="scan-status-header">' +
           buildScanAnimatedIconSvg(ok) +
@@ -9682,6 +9817,7 @@
             '</div>' +
           '</div>' +
         '</div>' +
+        voicePillHtml +
         photoHtml +
         empBoxHtml +
         '<div style="font-size:11px;line-height:1.35;color:#475569;margin-bottom:4px;">' +
@@ -9736,22 +9872,144 @@
       }
     }
 
-    function playScanBeep(isSuccess) {
+    function getScanAudioContext() {
       try {
         var AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        var ctx = new AudioCtx();
-        var osc = ctx.createOscillator();
-        var gain = ctx.createGain();
-        osc.type = isSuccess ? 'sine' : 'sawtooth';
-        osc.frequency.value = isSuccess ? 880 : 220;
-        gain.gain.setValueAtTime(0.14, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (isSuccess ? 0.18 : 0.35));
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + (isSuccess ? 0.19 : 0.36));
+        if (!AudioCtx) return null;
+        if (!APP.audio.ctx || APP.audio.ctx.state === 'closed') {
+          APP.audio.ctx = new AudioCtx();
+        }
+        if (APP.audio.ctx.state === 'suspended' && typeof APP.audio.ctx.resume === 'function') {
+          APP.audio.ctx.resume().catch(function() {});
+        }
+        return APP.audio.ctx;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function pickPreferredScanVoice() {
+      try {
+        if (!('speechSynthesis' in window) || typeof window.speechSynthesis.getVoices !== 'function') return null;
+        var voices = window.speechSynthesis.getVoices() || [];
+        if (!voices.length) return APP.audio.voice || null;
+        var prefs = ['google us english', 'aria', 'jenny', 'samantha', 'siri', 'zira', 'david', 'natural'];
+        for (var p = 0; p < prefs.length; p++) {
+          for (var i = 0; i < voices.length; i++) {
+            var vn = String(voices[i].name || '').toLowerCase();
+            if (vn.indexOf(prefs[p]) !== -1 && /^en/i.test(String(voices[i].lang || ''))) {
+              APP.audio.voice = voices[i];
+              return voices[i];
+            }
+          }
+        }
+        for (var j = 0; j < voices.length; j++) {
+          if (/^en(-|_)?us/i.test(String(voices[j].lang || ''))) {
+            APP.audio.voice = voices[j];
+            return voices[j];
+          }
+        }
+        for (var k = 0; k < voices.length; k++) {
+          if (/^en/i.test(String(voices[k].lang || ''))) {
+            APP.audio.voice = voices[k];
+            return voices[k];
+          }
+        }
       } catch (e) {}
+      return null;
+    }
+
+    function unlockScanAudio() {
+      getScanAudioContext();
+      try {
+        if ('speechSynthesis' in window) {
+          pickPreferredScanVoice();
+          if (!APP.audio.unlocked && typeof window.speechSynthesis.addEventListener === 'function') {
+            window.speechSynthesis.addEventListener('voiceschanged', pickPreferredScanVoice);
+          }
+        }
+      } catch (e) {}
+      APP.audio.unlocked = true;
+    }
+
+    function syncScanSoundButton() {
+      var btn = document.getElementById('btnScanSoundToggle');
+      if (!btn) return;
+      var enabled = !APP.audio || APP.audio.enabled !== false;
+      btn.className = 'btn btn-sm ' + (enabled ? 'btn-sound-on' : 'btn-sound-off');
+      btn.innerHTML = '<i data-lucide="' + (enabled ? 'volume-2' : 'volume-x') + '" style="width:15px;height:15px;"></i><span>' + (enabled ? 'Suara ON' : 'Suara OFF') + '</span>';
+      refreshIcons();
+    }
+
+    function toggleScanSound() {
+      APP.audio.enabled = !(APP.audio && APP.audio.enabled !== false);
+      try {
+        localStorage.setItem('egate_scan_sound_enabled', APP.audio.enabled ? 'true' : 'false');
+      } catch (e) {}
+      syncScanSoundButton();
+      if (APP.audio.enabled) {
+        unlockScanAudio();
+        playHarmonicScanChime(true);
+        showToast('Suara notifikasi scan diaktifkan.', 'success');
+      } else {
+        try {
+          if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        } catch (eCancel) {}
+        showToast('Suara notifikasi scan dimatikan.', 'info');
+      }
+    }
+
+    function playHarmonicScanChime(isSuccess) {
+      try {
+        var ctx = getScanAudioContext();
+        if (!ctx) return;
+        var notes = isSuccess ? [1046.5, 1318.5, 1568] : [440, 329.6];
+        var t0 = ctx.currentTime;
+        for (var i = 0; i < notes.length; i++) {
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.type = isSuccess ? 'sine' : 'triangle';
+          osc.frequency.value = notes[i];
+          var startT = t0 + (i * 0.065);
+          var dur = isSuccess ? 0.14 : 0.17;
+          gain.gain.setValueAtTime(0.001, startT);
+          gain.gain.linearRampToValueAtTime(isSuccess ? 0.14 : 0.16, startT + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, startT + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(startT);
+          osc.stop(startT + dur + 0.01);
+        }
+      } catch (e) {}
+    }
+
+    function speakScanPhrase(phrase, isSuccess) {
+      try {
+        if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance !== 'function') return;
+        window.speechSynthesis.cancel();
+        var utter = new SpeechSynthesisUtterance(String(phrase || ''));
+        utter.lang = 'en-US';
+        var voice = pickPreferredScanVoice();
+        if (voice) utter.voice = voice;
+        utter.volume = 1;
+        utter.rate = isSuccess ? 1.02 : 0.98;
+        utter.pitch = isSuccess ? 1.06 : 0.98;
+        setTimeout(function() {
+          try {
+            window.speechSynthesis.speak(utter);
+          } catch (eSpeak) {}
+        }, 100);
+      } catch (e) {}
+    }
+
+    function playScanFeedback(isSuccess) {
+      if (APP.audio && APP.audio.enabled === false) return;
+      playHarmonicScanChime(isSuccess);
+      speakScanPhrase(isSuccess ? 'Thank you' : 'Duplicate', isSuccess);
+    }
+
+    function playScanBeep(isSuccess) {
+      playScanFeedback(isSuccess);
     }
 
     /* ============================================================================
