@@ -1982,6 +1982,51 @@
         padding: 12px;
         background: #fff;
       }
+      #printArea.is-report-print {
+        display: block !important;
+        padding: 14px 18px;
+        color: #0f172a;
+        background: #fff;
+      }
+      .report-print-header {
+        border-bottom: 2px solid #1e3a8a;
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+      .report-print-header h1 { font-size: 18px; margin: 0 0 4px; color: #0f172a; }
+      .report-print-meta { font-size: 11.5px; color: #475569; line-height: 1.5; }
+      .report-print-kpis {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+      .report-print-kpi {
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 8px 10px;
+        background: #f8fafc;
+      }
+      .report-print-kpi strong { display: block; font-size: 16px; color: #0f172a; }
+      .report-print-kpi span { font-size: 10.5px; color: #475569; }
+      #printArea.is-report-print table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 11px;
+        margin-bottom: 14px;
+      }
+      #printArea.is-report-print th,
+      #printArea.is-report-print td {
+        border: 1px solid #cbd5e1;
+        padding: 5px 7px;
+        text-align: left;
+      }
+      #printArea.is-report-print th {
+        background: #0f172a !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
       .print-card-item {
         page-break-inside: avoid;
         border: 1px solid #cbd5e1;
@@ -2278,6 +2323,136 @@
       border-color: #cbd5e1;
     }
 
+    /* Shift Badges, Shift Stats Grid & Manajemen Shift */
+    .badge-shift-1 {
+      background: #dbeafe;
+      color: #1d4ed8;
+      border: 1px solid #93c5fd;
+    }
+    .badge-shift-2 {
+      background: #f3e8ff;
+      color: #7c3aed;
+      border: 1px solid #d8b4fe;
+    }
+    .badge-shift-out {
+      background: #ffedd5;
+      color: #c2410c;
+      border: 1px solid #fdba74;
+    }
+    .dash-shift-toolbar {
+      background: #ffffff;
+      border: 1px solid var(--gray-200);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .dash-shift-filters {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .dash-shift-filters .form-control,
+    .dash-shift-filters .form-select {
+      height: 36px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      width: auto;
+      min-width: 140px;
+    }
+    .dash-shift-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 1360px) {
+      .dash-shift-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 768px) {
+      .dash-shift-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    }
+    @media (max-width: 520px) {
+      .dash-shift-grid { grid-template-columns: 1fr; }
+    }
+    .shift-live-banner {
+      background: linear-gradient(135deg, #0b132b 0%, #1e3a8a 60%, #4c1d95 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+    }
+    .shift-config-card {
+      background: #ffffff;
+      border-radius: 18px;
+      border: 1.5px solid var(--gray-200);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+    .shift-config-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+    }
+    .shift-config-card.is-shift1::before {
+      background: linear-gradient(90deg, #2563eb 0%, #06b6d4 100%);
+    }
+    .shift-config-card.is-shift2::before {
+      background: linear-gradient(90deg, #7c3aed 0%, #a855f7 100%);
+    }
+    .shift-timeline-wrap {
+      background: #ffffff;
+      border: 1px solid var(--gray-200);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .shift-timeline-track {
+      position: relative;
+      height: 28px;
+      border-radius: 10px;
+      background: #ffedd5;
+      border: 1px solid #fed7aa;
+      overflow: hidden;
+      margin: 10px 0 6px;
+    }
+    .shift-timeline-seg {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .shift-timeline-hours {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
     /* ============================================================================
      * VERCEL NATIVE RESPONSIVE & PERFORMANCE ENHANCEMENTS
      * ============================================================================ */
@@ -2508,6 +2683,9 @@
         <button class="nav-item" data-tab="reports" onclick="switchAdminTab('reports')">
           <i data-lucide="bar-chart-3"></i> Laporan
         </button>
+        <button class="nav-item" data-tab="shifts" onclick="switchAdminTab('shifts')">
+          <i data-lucide="clock-3"></i> Manajemen Shift
+        </button>
         <button class="nav-item" data-tab="settings" onclick="switchAdminTab('settings')">
           <i data-lucide="settings"></i> <span id="navSettingsLabel">Pengaturan Sistem</span>
         </button>
@@ -2575,6 +2753,36 @@
           <div class="stats-area-grid" id="adminAreaStatsGrid"></div>
           <div class="stats-grid" id="adminStatsGrid"></div>
 
+          <div class="dash-shift-toolbar">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="title-accent-bar"></span>
+              <i data-lucide="clock-3" style="width:17px;height:17px;color:#2563eb;"></i>
+              <strong style="font-size:14px;color:var(--navy-800);">Monitoring Shift Operasional</strong>
+              <span id="dashCurrentShiftBadge" class="badge badge-shift-1">Shift 1</span>
+            </div>
+            <div class="dash-shift-filters">
+              <input type="date" id="dashShiftDate" class="form-control" title="Tanggal Operasional Shift" onchange="loadAdminDashboard()" />
+              <select id="dashShiftFilter" class="form-select" onchange="loadAdminDashboard()">
+                <option value="">Semua Shift</option>
+                <option value="SHIFT_1">Shift 1 (Day)</option>
+                <option value="SHIFT_2">Shift 2 (Night)</option>
+                <option value="OUTSIDE_SHIFT">Outside Shift</option>
+              </select>
+            </div>
+          </div>
+          <div class="dash-shift-grid" id="adminShiftStatsGrid"></div>
+
+          <div class="card" style="margin-bottom:18px;">
+            <div class="card-header" style="margin-bottom:10px;padding-bottom:10px;">
+              <div class="card-title" style="display:flex;align-items:center;gap:8px;">
+                <i data-lucide="git-compare" style="width:17px;height:17px;color:#7c3aed;"></i>
+                <span>Perbandingan Aktivitas Scan Shift 1 vs Shift 2</span>
+              </div>
+              <div id="dashShiftCompareMeta" style="font-size:12px;color:var(--slate-500);font-weight:600;"></div>
+            </div>
+            <div style="height:230px;"><canvas id="shiftCompareChart"></canvas></div>
+          </div>
+
           <div class="grid-2">
             <div class="card">
               <div class="card-header" style="margin-bottom:10px;padding-bottom:10px;">
@@ -2626,6 +2834,7 @@
                     <th>NIP</th>
                     <th>Nama Karyawan</th>
                     <th>Departemen</th>
+                    <th>Shift</th>
                     <th>Gate</th>
                     <th>Petugas</th>
                     <th>Tipe</th>
@@ -2789,6 +2998,15 @@
                 <select id="histGate" class="form-select" onchange="loadAdminScanHistory()"><option value="">Semua Gate</option></select>
               </div>
               <div class="hist-filter-item">
+                <span class="hist-filter-icon"><i data-lucide="clock-3" style="width:15px;height:15px;"></i></span>
+                <select id="histShift" class="form-select" onchange="loadAdminScanHistory()">
+                  <option value="">Semua Shift</option>
+                  <option value="SHIFT_1">Shift 1 (Day)</option>
+                  <option value="SHIFT_2">Shift 2 (Night)</option>
+                  <option value="OUTSIDE_SHIFT">Outside Shift</option>
+                </select>
+              </div>
+              <div class="hist-filter-item">
                 <span class="hist-filter-icon"><i data-lucide="check-circle-2" style="width:15px;height:15px;"></i></span>
                 <select id="histResult" class="form-select" onchange="loadAdminScanHistory()">
                   <option value="">Semua Hasil</option>
@@ -2798,7 +3016,7 @@
               </div>
               <div class="hist-filter-item">
                 <span class="hist-filter-icon"><i data-lucide="search" style="width:15px;height:15px;"></i></span>
-                <input type="text" id="histSearch" class="form-control" placeholder="Cari NIP / Nama karyawan..." oninput="scheduleAdminHistorySearch()" />
+                <input type="text" id="histSearch" class="form-control" placeholder="Cari Nama / NIP / ID Karyawan..." oninput="scheduleAdminHistorySearch()" />
               </div>
             </div>
             <div class="table-wrap">
@@ -2807,8 +3025,9 @@
                   <tr>
                     <th><span class="th-inner"><i data-lucide="clock" style="width:14px;height:14px;"></i>Tanggal &amp; Waktu</span></th>
                     <th><span class="th-inner"><i data-lucide="user" style="width:14px;height:14px;"></i>Nama Karyawan</span></th>
-                    <th><span class="th-inner"><i data-lucide="id-card" style="width:14px;height:14px;"></i>NIP</span></th>
+                    <th><span class="th-inner"><i data-lucide="id-card" style="width:14px;height:14px;"></i>NIP / ID</span></th>
                     <th><span class="th-inner"><i data-lucide="building-2" style="width:14px;height:14px;"></i>Departemen</span></th>
+                    <th><span class="th-inner"><i data-lucide="clock-3" style="width:14px;height:14px;"></i>Shift</span></th>
                     <th><span class="th-inner"><i data-lucide="user-check" style="width:14px;height:14px;"></i>Petugas</span></th>
                     <th><span class="th-inner"><i data-lucide="door-open" style="width:14px;height:14px;"></i>Lokasi Gate</span></th>
                     <th><span class="th-inner"><i data-lucide="arrow-left-right" style="width:14px;height:14px;"></i>Jenis Scan</span></th>
@@ -2898,6 +3117,15 @@
                 </select>
               </div>
               <div class="hist-filter-item">
+                <span class="hist-filter-icon"><i data-lucide="clock-3" style="width:15px;height:15px;"></i></span>
+                <select id="monShift" class="form-select" onchange="renderScanMonitoringUI(true)">
+                  <option value="">Semua Shift</option>
+                  <option value="SHIFT_1">Shift 1 (Day)</option>
+                  <option value="SHIFT_2">Shift 2 (Night)</option>
+                  <option value="OUTSIDE_SHIFT">Outside Shift</option>
+                </select>
+              </div>
+              <div class="hist-filter-item">
                 <span class="hist-filter-icon"><i data-lucide="filter" style="width:15px;height:15px;"></i></span>
                 <select id="monStatus" class="form-select" onchange="onMonitoringStatusFilterChange()">
                   <option value="all">Semua Status Scan</option>
@@ -2931,10 +3159,11 @@
                       <th style="width:52px;">No</th>
                       <th style="width:66px;">Foto</th>
                       <th>Nama Karyawan</th>
-                      <th>NIP</th>
+                      <th>ID / NIP</th>
                       <th>Departemen</th>
                       <th>Area</th>
-                      <th>Waktu Scan Terakhir</th>
+                      <th>Tanggal &amp; Waktu Scan</th>
+                      <th>Shift</th>
                       <th>Status Scan</th>
                     </tr>
                   </thead>
@@ -2952,7 +3181,7 @@
                       <th style="width:52px;">No</th>
                       <th style="width:66px;">Foto</th>
                       <th>Nama Karyawan</th>
-                      <th>NIP</th>
+                      <th>ID / NIP</th>
                       <th>Departemen</th>
                       <th>Area</th>
                       <th>Status Scan</th>
@@ -3010,6 +3239,12 @@
                 <button class="btn btn-outline btn-sm" onclick="exportReport('xls')">
                   <i data-lucide="file-spreadsheet" style="width:15px;height:15px;"></i> Ekspor Excel
                 </button>
+                <button class="btn btn-soft-blue btn-sm" onclick="exportReportPdf()">
+                  <i data-lucide="file-text" style="width:15px;height:15px;"></i> Export PDF
+                </button>
+                <button class="btn btn-navy btn-sm" onclick="printReport()">
+                  <i data-lucide="printer" style="width:15px;height:15px;"></i> Print Laporan
+                </button>
                 <button class="btn btn-danger btn-sm" onclick="handleClearFilteredLogs()">
                   <i data-lucide="trash-2" style="width:15px;height:15px;"></i> Clear Log
                 </button>
@@ -3018,11 +3253,20 @@
             <div class="filter-bar hist-filter-bar">
               <div class="hist-filter-item">
                 <span class="hist-filter-icon"><i data-lucide="calendar" style="width:15px;height:15px;"></i></span>
-                <input type="date" id="repStartDate" class="form-control" title="Tanggal Mulai" onchange="loadReports()" />
+                <input type="date" id="repStartDate" class="form-control" title="Tanggal Operasional Mulai" onchange="loadReports()" />
               </div>
               <div class="hist-filter-item">
                 <span class="hist-filter-icon"><i data-lucide="calendar-range" style="width:15px;height:15px;"></i></span>
-                <input type="date" id="repEndDate" class="form-control" title="Tanggal Akhir" onchange="loadReports()" />
+                <input type="date" id="repEndDate" class="form-control" title="Tanggal Operasional Akhir" onchange="loadReports()" />
+              </div>
+              <div class="hist-filter-item">
+                <span class="hist-filter-icon"><i data-lucide="clock-3" style="width:15px;height:15px;"></i></span>
+                <select id="repShift" class="form-select" onchange="loadReports()">
+                  <option value="">Semua Shift</option>
+                  <option value="SHIFT_1">Shift 1 (Day)</option>
+                  <option value="SHIFT_2">Shift 2 (Night)</option>
+                  <option value="OUTSIDE_SHIFT">Outside Shift</option>
+                </select>
               </div>
               <div class="hist-filter-item">
                 <span class="hist-filter-icon"><i data-lucide="building-2" style="width:15px;height:15px;"></i></span>
@@ -3054,7 +3298,7 @@
               </div>
               <div class="hist-filter-item">
                 <span class="hist-filter-icon"><i data-lucide="search" style="width:15px;height:15px;"></i></span>
-                <input type="text" id="repSearch" class="form-control" placeholder="Cari Nama / NIP..." oninput="scheduleReportsAutoLoad()" />
+                <input type="text" id="repSearch" class="form-control" placeholder="Cari Nama / NIP / ID..." oninput="scheduleReportsAutoLoad()" />
               </div>
             </div>
 
@@ -3062,13 +3306,127 @@
 
             <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
               <button class="btn btn-navy btn-sm rep-mode-btn" data-mode="daily" onclick="switchReportMode('daily')">Harian</button>
+              <button class="btn btn-outline btn-sm rep-mode-btn" data-mode="weekly" onclick="switchReportMode('weekly')">Mingguan</button>
               <button class="btn btn-outline btn-sm rep-mode-btn" data-mode="monthly" onclick="switchReportMode('monthly')">Bulanan</button>
+              <button class="btn btn-outline btn-sm rep-mode-btn" data-mode="shift" onclick="switchReportMode('shift')">Per Shift (1 &amp; 2)</button>
               <button class="btn btn-outline btn-sm rep-mode-btn" data-mode="employee" onclick="switchReportMode('employee')">Per Karyawan</button>
               <button class="btn btn-outline btn-sm rep-mode-btn" data-mode="department" onclick="switchReportMode('department')">Per Departemen</button>
               <button class="btn btn-outline btn-sm rep-mode-btn" data-mode="officer" onclick="switchReportMode('officer')">Per Petugas</button>
             </div>
 
             <div class="table-wrap" id="reportTableContainer"></div>
+          </div>
+        </section>
+
+        <!-- TAB F2: MANAJEMEN SHIFT -->
+        <section id="tab-shifts" class="hidden">
+          <div class="shift-live-banner">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#93c5fd;text-transform:uppercase;letter-spacing:0.05em;">
+                <i data-lucide="radio" style="width:14px;height:14px;"></i> Status Shift Aktif (WIB / Asia/Jakarta)
+              </div>
+              <div id="shiftLiveActiveName" style="font-size:22px;font-weight:800;margin-top:4px;">Shift 1 / Day Shift</div>
+              <div id="shiftLiveOpDate" style="font-size:12.5px;color:#cbd5e1;margin-top:2px;">Tanggal Operasional Shift: -</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.28);" onclick="resetDefaultShiftForm()">
+                <i data-lucide="rotate-ccw" style="width:14px;height:14px;"></i> Reset Default
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="handleSaveShiftConfig()">
+                <i data-lucide="save" style="width:14px;height:14px;"></i> Simpan Perubahan Shift
+              </button>
+            </div>
+          </div>
+
+          <div class="shift-timeline-wrap">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+              <div style="font-size:13.5px;font-weight:700;color:var(--navy-800);display:flex;align-items:center;gap:7px;">
+                <i data-lucide="clock-3" style="width:16px;height:16px;color:#2563eb;"></i>
+                <span>Visualisasi Jam Operasional 24 Jam (WIB)</span>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;font-weight:700;">
+                <span style="color:#1d4ed8;">Biru: Shift 1</span>
+                <span style="color:#7c3aed;">Ungu: Shift 2</span>
+                <span style="color:#c2410c;">Oranye: Outside Shift</span>
+              </div>
+            </div>
+            <div id="shiftTimelineTrack" class="shift-timeline-track"></div>
+            <div class="shift-timeline-hours">
+              <span>00:00</span><span>03:00</span><span>06:00</span><span>09:00</span><span>12:00</span><span>15:00</span><span>18:00</span><span>21:00</span><span>23:59</span>
+            </div>
+            <div id="shiftConflictAlert" class="hidden" style="margin-top:10px;background:#fef2f2;border:1.5px solid #fecaca;color:#b91c1c;padding:10px 12px;border-radius:10px;font-size:12.5px;font-weight:600;"></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="shift-config-card is-shift1">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <div style="width:42px;height:42px;border-radius:12px;background:#dbeafe;color:#1d4ed8;display:flex;align-items:center;justify-content:center;">
+                    <i data-lucide="sun" style="width:22px;height:22px;"></i>
+                  </div>
+                  <div>
+                    <div style="font-size:16px;font-weight:800;color:#1e3a8a;">SHIFT 1</div>
+                    <div style="font-size:12px;color:#64748b;">Warna Identitas: Biru</div>
+                  </div>
+                </div>
+                <label style="display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;cursor:pointer;color:#1d4ed8;">
+                  <input type="checkbox" id="shift1Active" checked onchange="previewShiftTimeline()" style="width:16px;height:16px;accent-color:#2563eb;" />
+                  <span id="shift1ActiveLabel">Aktif</span>
+                </label>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Nama Shift 1</label>
+                <input type="text" id="shift1Name" class="form-control" value="Shift 1 / Day Shift" oninput="previewShiftTimeline()" />
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label">Jam Mulai (WIB)</label>
+                  <input type="time" id="shift1Start" class="form-control" value="06:00" onchange="previewShiftTimeline()" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Jam Selesai (WIB)</label>
+                  <input type="time" id="shift1End" class="form-control" value="17:00" onchange="previewShiftTimeline()" />
+                </div>
+              </div>
+              <div id="shift1SummaryBox" style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px 12px;font-size:12px;color:#1e3a8a;line-height:1.5;">
+                Operasional: 06:00 - 17:00 WIB (Hari yang sama).
+              </div>
+            </div>
+
+            <div class="shift-config-card is-shift2">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <div style="width:42px;height:42px;border-radius:12px;background:#f3e8ff;color:#7c3aed;display:flex;align-items:center;justify-content:center;">
+                    <i data-lucide="moon" style="width:22px;height:22px;"></i>
+                  </div>
+                  <div>
+                    <div style="font-size:16px;font-weight:800;color:#5b21b6;">SHIFT 2</div>
+                    <div style="font-size:12px;color:#64748b;">Warna Identitas: Ungu</div>
+                  </div>
+                </div>
+                <label style="display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;cursor:pointer;color:#7c3aed;">
+                  <input type="checkbox" id="shift2Active" checked onchange="previewShiftTimeline()" style="width:16px;height:16px;accent-color:#7c3aed;" />
+                  <span id="shift2ActiveLabel">Aktif</span>
+                </label>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Nama Shift 2</label>
+                <input type="text" id="shift2Name" class="form-control" value="Shift 2 / Night Shift" oninput="previewShiftTimeline()" />
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label">Jam Mulai (WIB)</label>
+                  <input type="time" id="shift2Start" class="form-control" value="18:00" onchange="previewShiftTimeline()" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Jam Selesai (Keesokan Hari / WIB)</label>
+                  <input type="time" id="shift2End" class="form-control" value="05:00" onchange="previewShiftTimeline()" />
+                </div>
+              </div>
+              <div id="shift2SummaryBox" style="background:#f5f3ff;border:1px solid #ddd6fe;border-radius:10px;padding:10px 12px;font-size:12px;color:#5b21b6;line-height:1.5;">
+                Operasional: 18:00 - 05:00 WIB (Lintas Hari). Scan pukul 00:00 - 05:00 otomatis dicatat ke tanggal operasional hari sebelumnya.
+              </div>
+            </div>
           </div>
         </section>
 
@@ -4087,7 +4445,8 @@
       offPhotoBase64: '',
       photoHdCache: {},
       photoHdCacheKeys: [],
-      charts: { daily: null, dept: null, monDept: null },
+      charts: { daily: null, dept: null, shiftCompare: null, monDept: null },
+      shiftConfig: null,
       scanConfig: { allowOutScan: false, autoReturnAfterScan: true, scanResultDisplaySeconds: 3 },
       pendingRequests: 0,
       metaLoading: false,
@@ -4111,6 +4470,7 @@
         history: false,
         monitoring: false,
         reports: false,
+        shifts: false,
         settings: false,
         meta: false
       },
@@ -4311,6 +4671,7 @@
       getOfficerDashboardData: true,
       getOfficerScanHistory: true,
       getScanMonitoring: true,
+      getShiftConfig: true,
       getDepartments: true,
       getGates: true
     };
@@ -4330,6 +4691,7 @@
       deleteDepartment: ['settings', 'meta', 'employees', 'dashboard', 'monitoring'],
       saveGate: ['settings', 'meta', 'officerDashboard'],
       saveSettings: ['settings', 'publicConfig', 'officerDashboard'],
+      saveShiftConfig: ['dashboard', 'monitoring', 'settings', 'shifts'],
       updateOwnAccount: ['officers', 'meta'],
       setActiveGate: ['officerDashboard'],
       validateQRAccess: ['dashboard', 'history_default', 'officerDashboard', 'monitoring'],
@@ -5511,6 +5873,11 @@
       APP.scanHistory = [];
       APP.reportData = null;
       APP.lastSettingsData = null;
+      APP.shiftConfig = null;
+      if (APP.charts && APP.charts.shiftCompare) {
+        APP.charts.shiftCompare.destroy();
+        APP.charts.shiftCompare = null;
+      }
       if (APP.charts && APP.charts.monDept) {
         APP.charts.monDept.destroy();
         APP.charts.monDept = null;
@@ -5536,12 +5903,13 @@
         history: false,
         monitoring: false,
         reports: false,
+        shifts: false,
         settings: false,
         meta: false
       };
       APP.liveSync.lastLogId = '';
       APP.liveSync.lastTodayScans = null;
-      ['dashChartDept', 'empFilterCategory', 'empFilterDept', 'empSearch', 'empFilterStatus', 'qrSearch', 'qrFilterDept', 'qrFilterStatus', 'histDept', 'histOfficer', 'histGate', 'histResult', 'histSearch', 'monSearch', 'monDate', 'monArea', 'monDept'].forEach(function(id) {
+      ['dashShiftDate', 'dashShiftFilter', 'dashChartDept', 'empFilterCategory', 'empFilterDept', 'empSearch', 'empFilterStatus', 'qrSearch', 'qrFilterDept', 'qrFilterStatus', 'histDept', 'histOfficer', 'histGate', 'histShift', 'histResult', 'histSearch', 'monSearch', 'monDate', 'monArea', 'monDept', 'monShift', 'repShift'].forEach(function(id) {
         var el = document.getElementById(id);
         if (el) el.value = '';
       });
@@ -5587,7 +5955,7 @@
       APP.activeAdminTab = tab;
       toggleSidebar(false);
 
-      var tabs = ['dashboard', 'employees', 'qrcodes', 'officers', 'history', 'monitoring', 'reports', 'settings', 'adminScanner'];
+      var tabs = ['dashboard', 'employees', 'qrcodes', 'officers', 'history', 'monitoring', 'reports', 'shifts', 'settings', 'adminScanner'];
       var titles = {
         dashboard: 'Dashboard Monitoring',
         employees: 'Data Karyawan',
@@ -5596,6 +5964,7 @@
         history: 'Riwayat Scan Gate',
         monitoring: 'Monitoring Scan Karyawan',
         reports: 'Laporan Akses Karyawan',
+        shifts: 'Manajemen Shift',
         settings: isReviewerUser() ? 'Pengaturan Profil' : 'Pengaturan Sistem',
         adminScanner: 'Mode Scan QR Gate'
       };
@@ -5615,6 +5984,7 @@
       if (tab === 'history') initHistoryFiltersAndLoad();
       if (tab === 'monitoring') initMonitoringPage();
       if (tab === 'reports') initReportsPage();
+      if (tab === 'shifts') loadShiftsPage();
       if (tab === 'settings') loadSettingsPage();
       if (tab === 'adminScanner') initAdminScannerMode();
       refreshIcons();
@@ -5777,6 +6147,8 @@
       var endEl = document.getElementById('dashChartEnd');
       var deptEl = document.getElementById('dashChartDept');
       var resEl = document.getElementById('dashChartResult');
+      var shiftDateEl = document.getElementById('dashShiftDate');
+      var shiftEl = document.getElementById('dashShiftFilter');
       return {
         mode: modeEl ? modeEl.value : '7days',
         month: monthEl ? monthEl.value : '',
@@ -5784,7 +6156,9 @@
         startDate: startEl ? startEl.value : '',
         endDate: endEl ? endEl.value : '',
         department: deptEl ? deptEl.value : '',
-        scanResult: resEl ? resEl.value : ''
+        scanResult: resEl ? resEl.value : '',
+        date: shiftDateEl ? shiftDateEl.value : '',
+        shift: shiftEl ? shiftEl.value : ''
       };
     }
 
@@ -5796,10 +6170,57 @@
       return '<span class="badge badge-green"><i data-lucide="log-in" style="width:12px;height:12px;"></i> IN</span>';
     }
 
+    function renderShiftBadge(shiftCode, shiftDate, rawTimestamp) {
+      var code = String(shiftCode || '').trim().toUpperCase().replace(/[\s-]+/g, '_');
+      var cls = 'badge-shift-out';
+      var icon = 'clock';
+      var label = 'Outside Shift';
+      if (code === 'SHIFT_1' || code === 'SHIFT1' || code === '1') {
+        cls = 'badge-shift-1';
+        icon = 'sun';
+        label = 'Shift 1';
+      } else if (code === 'SHIFT_2' || code === 'SHIFT2' || code === '2') {
+        cls = 'badge-shift-2';
+        icon = 'moon';
+        label = 'Shift 2';
+      }
+      var calDate = String(rawTimestamp || '').substring(0, 10);
+      var opDate = String(shiftDate || '').trim();
+      var titleAttr = opDate ? (' title="Tanggal Operasional Shift: ' + escapeHtml(opDate) + '"') : '';
+      var opHint = (opDate && calDate && opDate !== calDate)
+        ? '<div style="font-size:10.5px;color:#6d28d9;font-weight:600;margin-top:2px;">Op: ' + escapeHtml(opDate) + '</div>'
+        : '';
+      return '<span class="badge ' + cls + '"' + titleAttr + '><i data-lucide="' + icon + '" style="width:12px;height:12px;"></i> ' + label + '</span>' + opHint;
+    }
+
     function applyDashboardResponse(data) {
       if (!data || !data.stats) return;
       APP.cacheLoaded.dashboard = true;
+      if (data.shiftConfig) APP.shiftConfig = data.shiftConfig;
       var s = data.stats;
+      var ss = data.shiftStats || {
+        date: '',
+        shift1Total: 0,
+        shift2Total: 0,
+        shift1Granted: 0,
+        shift2Granted: 0,
+        shift1Denied: 0,
+        shift2Denied: 0,
+        outsideTotal: 0,
+        outsideGranted: 0,
+        outsideDenied: 0
+      };
+      var dashShiftDateEl = document.getElementById('dashShiftDate');
+      if (dashShiftDateEl && !dashShiftDateEl.value && ss.date) {
+        dashShiftDateEl.value = ss.date;
+      }
+      var curShiftBadge = document.getElementById('dashCurrentShiftBadge');
+      if (curShiftBadge && data.currentShift) {
+        var curName = data.currentShift.name || data.currentShift.label || 'Outside Shift';
+        var curOpDate = data.currentShift.operationalDate || ss.date || '-';
+        curShiftBadge.innerHTML = renderShiftBadge(data.currentShift.code) +
+          ' <span style="font-size:11.5px;font-weight:600;color:#475569;">' + escapeHtml(curName) + ' (Op: ' + escapeHtml(curOpDate) + ')</span>';
+      }
       if (Array.isArray(data.departments)) {
         var dashDeptSel = document.getElementById('dashChartDept');
         if (dashDeptSel) {
@@ -5815,6 +6236,24 @@
       var latestLog = (data.recentScans && data.recentScans.length > 0) ? data.recentScans[0] : null;
       APP.liveSync.lastLogId = latestLog ? String(latestLog.LogID || '') : '';
       APP.liveSync.lastTodayScans = Number(s.todayScans || 0);
+
+      var shiftCards = [
+        { label: 'Total Scan Shift 1', value: ss.shift1Total || 0, icon: 'sun', cardBg: 'linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%)', iconColor: '#1d4ed8' },
+        { label: 'Total Scan Shift 2', value: ss.shift2Total || 0, icon: 'moon', cardBg: 'linear-gradient(135deg,#7c3aed 0%,#5b21b6 100%)', iconColor: '#6d28d9' },
+        { label: 'Akses Berhasil Shift 1', value: ss.shift1Granted || 0, icon: 'check-circle-2', cardBg: 'linear-gradient(135deg,#16a34a 0%,#15803d 100%)', iconColor: '#15803d' },
+        { label: 'Akses Berhasil Shift 2', value: ss.shift2Granted || 0, icon: 'shield-check', cardBg: 'linear-gradient(135deg,#0d9488 0%,#0f766e 100%)', iconColor: '#0f766e' },
+        { label: 'Akses Ditolak Shift 1', value: ss.shift1Denied || 0, icon: 'x-circle', cardBg: 'linear-gradient(135deg,#ef4444 0%,#dc2626 100%)', iconColor: '#dc2626' },
+        { label: 'Akses Ditolak Shift 2', value: ss.shift2Denied || 0, icon: 'shield-alert', cardBg: 'linear-gradient(135deg,#e11d48 0%,#be123c 100%)', iconColor: '#be123c' }
+      ];
+      var shiftGrid = document.getElementById('adminShiftStatsGrid');
+      if (shiftGrid) {
+        shiftGrid.innerHTML = shiftCards.map(function(c) {
+          return '<div class="stat-card" style="--card-bg:' + c.cardBg + ';">' +
+            '<div class="stat-icon" style="color:' + c.iconColor + ';"><i data-lucide="' + c.icon + '" style="width:22px;height:22px;"></i></div>' +
+            '<div style="min-width:0;"><div class="stat-value">' + c.value + '</div><div class="stat-label">' + c.label + '</div></div>' +
+          '</div>';
+        }).join('');
+      }
 
       var areaCards = [
         {
@@ -5884,11 +6323,11 @@
       }).join('');
 
       updateDashboardChartTitle((document.getElementById('dashChartMode') || {}).value || '7days');
-      renderDashboardCharts(data.dailyChart, data.departmentChart);
+      renderDashboardCharts(data.dailyChart, data.departmentChart, ss);
 
       var tbody = document.getElementById('dashRecentBody');
       if (!data.recentScans || !data.recentScans.length) {
-        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:#64748b;padding:20px;">Belum ada aktivitas scan tercatat.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;color:#64748b;padding:20px;">Belum ada aktivitas scan tercatat.</td></tr>';
       } else {
         tbody.innerHTML = data.recentScans.map(function(r) {
           var badge = r.ScanResult === 'GRANTED'
@@ -5901,6 +6340,7 @@
             '<td>' + escapeHtml(r.Department) + '</td>' +
             '<td>' + escapeHtml(r.GateName) + '</td>' +
             '<td>' + escapeHtml(r.OfficerName) + '</td>' +
+            '<td class="td-nowrap">' + renderShiftBadge(r.Shift, r.ShiftDate, r.Timestamp) + '</td>' +
             '<td class="td-nowrap">' + renderScanTypeBadge(r.ScanType) + '</td>' +
             '<td class="td-nowrap">' + badge + '</td>' +
             '<td>' + escapeHtml(r.Remarks) + '</td>' +
@@ -5911,7 +6351,7 @@
     }
 
     function isDefaultDashFilter(f) {
-      return f && f.mode === '7days' && !f.department && !f.scanResult && !f.startDate && !f.endDate;
+      return f && f.mode === '7days' && !f.department && !f.scanResult && !f.startDate && !f.endDate && !f.shift && !f.date;
     }
 
     function scheduleIdleEmployeePrefetch() {
@@ -5955,9 +6395,40 @@
       });
     }
 
-    function renderDashboardCharts(daily, dept) {
+    function renderDashboardCharts(daily, dept, shiftStats) {
       if (APP.charts.daily) APP.charts.daily.destroy();
       if (APP.charts.dept) APP.charts.dept.destroy();
+      if (APP.charts.shiftCompare) APP.charts.shiftCompare.destroy();
+
+      var ctxShift = document.getElementById('shiftCompareChart');
+      if (ctxShift && typeof Chart !== 'undefined') {
+        var ss = shiftStats || {};
+        APP.charts.shiftCompare = new Chart(ctxShift.getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels: ['Total Scan', 'Akses Berhasil', 'Akses Ditolak'],
+            datasets: [
+              {
+                label: 'Shift 1 (Day)',
+                data: [ss.shift1Total || 0, ss.shift1Granted || 0, ss.shift1Denied || 0],
+                backgroundColor: '#2563eb',
+                borderRadius: 7
+              },
+              {
+                label: 'Shift 2 (Night)',
+                data: [ss.shift2Total || 0, ss.shift2Granted || 0, ss.shift2Denied || 0],
+                backgroundColor: '#7c3aed',
+                borderRadius: 7
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+          }
+        });
+      }
 
       var ctxDaily = document.getElementById('dailyScanChart').getContext('2d');
       APP.charts.daily = new Chart(ctxDaily, {
@@ -7857,10 +8328,11 @@
         department: document.getElementById('histDept').value,
         userId: document.getElementById('histOfficer').value,
         gateId: document.getElementById('histGate').value,
+        shift: (document.getElementById('histShift') && document.getElementById('histShift').value) || '',
         scanResult: document.getElementById('histResult').value,
         search: (document.getElementById('histSearch') && document.getElementById('histSearch').value || '').trim()
       };
-      var isDefaultHistFilter = !filters.startDate && !filters.endDate && !filters.department && !filters.userId && !filters.gateId && !filters.scanResult && !filters.search;
+      var isDefaultHistFilter = !filters.startDate && !filters.endDate && !filters.department && !filters.userId && !filters.gateId && !filters.shift && !filters.scanResult && !filters.search;
       var hydratedHist = false;
       function applyHistoryPayload(res) {
         var logs = Array.isArray(res) ? res : ((res && res.logs) || []);
@@ -7872,7 +8344,7 @@
 
         var tbody = document.getElementById('histTableBody');
         if (!APP.scanHistory.length) {
-          tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:#64748b;padding:24px;">Tidak ada riwayat scan ditemukan.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;color:#64748b;padding:24px;">Tidak ada riwayat scan ditemukan.</td></tr>';
           refreshIcons();
           return;
         }
@@ -7880,13 +8352,15 @@
           var badge = r.ScanResult === 'GRANTED'
             ? '<span class="badge badge-green">DITERIMA</span>'
             : '<span class="badge badge-red">DITOLAK</span>';
+          var empIdSub = (r.EmployeeID && r.EmployeeID !== '-') ? ('<div style="font-size:11px;color:#64748b;">' + escapeHtml(r.EmployeeID) + '</div>') : '';
           return '<tr>' +
             '<td class="td-nowrap">' + escapeHtml(r.Timestamp) + '</td>' +
             '<td><strong>' + escapeHtml(r.EmployeeName) + '</strong></td>' +
-            '<td class="td-nowrap">' + escapeHtml(r.NIK) + '</td>' +
+            '<td class="td-nowrap"><strong>' + escapeHtml(r.NIK) + '</strong>' + empIdSub + '</td>' +
             '<td>' + escapeHtml(r.Department) + '</td>' +
             '<td>' + escapeHtml(r.OfficerName) + '</td>' +
             '<td>' + escapeHtml(r.GateName) + '</td>' +
+            '<td class="td-nowrap">' + renderShiftBadge(r.Shift, r.ShiftDate, r.Timestamp) + '</td>' +
             '<td class="td-nowrap">' + renderScanTypeBadge(r.ScanType) + '</td>' +
             '<td class="td-nowrap">' + badge + '</td>' +
             '<td>' + escapeHtml(r.Remarks) + '</td>' +
@@ -7920,6 +8394,7 @@
         department: document.getElementById('repDept').value,
         userId: document.getElementById('repOfficer').value,
         gateId: document.getElementById('repGate').value,
+        shift: (document.getElementById('repShift') && document.getElementById('repShift').value) || '',
         scanType: document.getElementById('repScanType').value,
         scanResult: document.getElementById('repResult').value,
         search: document.getElementById('repSearch').value.trim()
@@ -7935,7 +8410,7 @@
     }
 
     function resetReportFilters() {
-      ['repStartDate', 'repEndDate', 'repDept', 'repOfficer', 'repGate', 'repScanType', 'repResult', 'repSearch'].forEach(function(id) {
+      ['repStartDate', 'repEndDate', 'repDept', 'repOfficer', 'repGate', 'repShift', 'repScanType', 'repResult', 'repSearch'].forEach(function(id) {
         var el = document.getElementById(id);
         if (el) el.value = '';
       });
@@ -7997,7 +8472,9 @@
           document.getElementById('reportSummaryGrid').innerHTML =
             '<div class="stat-card" style="--card-bg:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);"><div class="stat-icon" style="color:#1d4ed8;"><i data-lucide="activity" style="width:24px;height:24px;"></i></div><div><div class="stat-value">' + s.totalScans + '</div><div class="stat-label">Total Scan</div></div></div>' +
             '<div class="stat-card" style="--card-bg:linear-gradient(135deg,#16a34a 0%,#15803d 100%);"><div class="stat-icon" style="color:#15803d;"><i data-lucide="check-circle-2" style="width:24px;height:24px;"></i></div><div><div class="stat-value">' + s.totalGranted + '</div><div class="stat-label">Total Akses Berhasil</div></div></div>' +
-            '<div class="stat-card" style="--card-bg:linear-gradient(135deg,#ef4444 0%,#dc2626 100%);"><div class="stat-icon" style="color:#b91c1c;"><i data-lucide="x-circle" style="width:24px;height:24px;"></i></div><div><div class="stat-value">' + s.totalDenied + '</div><div class="stat-label">Total Akses Ditolak</div></div></div>';
+            '<div class="stat-card" style="--card-bg:linear-gradient(135deg,#ef4444 0%,#dc2626 100%);"><div class="stat-icon" style="color:#b91c1c;"><i data-lucide="x-circle" style="width:24px;height:24px;"></i></div><div><div class="stat-value">' + s.totalDenied + '</div><div class="stat-label">Total Akses Ditolak</div></div></div>' +
+            '<div class="stat-card" style="--card-bg:linear-gradient(135deg,#0284c7 0%,#0369a1 100%);"><div class="stat-icon" style="color:#0369a1;"><i data-lucide="sun" style="width:24px;height:24px;"></i></div><div><div class="stat-value">' + (s.shift1Total || 0) + '</div><div class="stat-label">Scan Shift 1</div></div></div>' +
+            '<div class="stat-card" style="--card-bg:linear-gradient(135deg,#7c3aed 0%,#5b21b6 100%);"><div class="stat-icon" style="color:#6d28d9;"><i data-lucide="moon" style="width:24px;height:24px;"></i></div><div><div class="stat-value">' + (s.shift2Total || 0) + '</div><div class="stat-label">Scan Shift 2</div></div></div>';
           refreshIcons();
           renderReportTable();
         });
@@ -8010,7 +8487,7 @@
         showToast('Tidak ada data log sesuai filter untuk dihapus.', 'info');
         return;
       }
-      var hasAnyFilter = !!(params.startDate || params.endDate || params.department || params.userId || params.gateId || params.scanType || params.scanResult || params.search);
+      var hasAnyFilter = !!(params.startDate || params.endDate || params.department || params.userId || params.gateId || params.shift || params.scanType || params.scanResult || params.search);
       var scopeText = hasAnyFilter
         ? 'sebanyak ' + count + ' log sesuai filter aktif'
         : 'SELURUH ' + count + ' riwayat scan di Spreadsheet';
@@ -8040,27 +8517,51 @@
       var mode = APP.reportMode;
       var html = '<table><thead><tr>';
 
-      if (mode === 'daily' || mode === 'monthly' || mode === 'department') {
-        var labelCol = mode === 'daily' ? 'Tanggal' : (mode === 'monthly' ? 'Bulan' : 'Departemen');
-        var rows = mode === 'daily' ? APP.reportData.daily : (mode === 'monthly' ? APP.reportData.monthly : APP.reportData.byDepartment);
-        html += '<th>' + labelCol + '</th><th>Total Scan</th><th>Akses Berhasil</th><th>Akses Ditolak</th></tr></thead><tbody>';
+      if (mode === 'daily' || mode === 'weekly' || mode === 'monthly' || mode === 'department') {
+        var labelCol = mode === 'daily' ? 'Tanggal Operasional Shift' : (mode === 'weekly' ? 'Minggu Operasional' : (mode === 'monthly' ? 'Bulan Operasional' : 'Departemen'));
+        var rows = mode === 'daily'
+          ? (APP.reportData.daily || [])
+          : (mode === 'weekly'
+            ? (APP.reportData.weekly || [])
+            : (mode === 'monthly' ? (APP.reportData.monthly || []) : (APP.reportData.byDepartment || [])));
+        html += '<th>' + labelCol + '</th><th>Total Scan</th><th>Shift 1</th><th>Shift 2</th><th>Akses Berhasil</th><th>Akses Ditolak</th></tr></thead><tbody>';
         html += rows.map(function(r) {
-          return '<tr><td><strong>' + escapeHtml(r.key) + '</strong></td><td>' + r.total + '</td><td><span class="badge badge-green">' + r.granted + '</span></td><td><span class="badge badge-red">' + r.denied + '</span></td></tr>';
+          return '<tr>' +
+            '<td><strong>' + escapeHtml(r.key) + '</strong></td>' +
+            '<td><strong>' + r.total + '</strong></td>' +
+            '<td><span class="badge badge-shift-1">' + (r.shift1 || 0) + '</span></td>' +
+            '<td><span class="badge badge-shift-2">' + (r.shift2 || 0) + '</span></td>' +
+            '<td><span class="badge badge-green">' + r.granted + '</span></td>' +
+            '<td><span class="badge badge-red">' + r.denied + '</span></td>' +
+          '</tr>';
+        }).join('') || '<tr><td colspan="6" style="text-align:center;padding:20px;">Tidak ada data.</td></tr>';
+      } else if (mode === 'shift') {
+        var shiftRows = APP.reportData.byShift || [];
+        html += '<th>Kategori Shift</th><th>Total Scan</th><th>Akses Berhasil</th><th>Akses Ditolak</th></tr></thead><tbody>';
+        html += shiftRows.map(function(r) {
+          return '<tr>' +
+            '<td>' + renderShiftBadge(r.code) + '</td>' +
+            '<td><strong>' + r.total + '</strong></td>' +
+            '<td><span class="badge badge-green">' + r.granted + '</span></td>' +
+            '<td><span class="badge badge-red">' + r.denied + '</span></td>' +
+          '</tr>';
         }).join('') || '<tr><td colspan="4" style="text-align:center;padding:20px;">Tidak ada data.</td></tr>';
       } else if (mode === 'employee') {
-        html += '<th>NIP</th><th>Nama Karyawan</th><th>Departemen</th><th>Total Scan</th><th>Berhasil</th><th>Ditolak</th><th>Scan Terakhir</th></tr></thead><tbody>';
-        html += APP.reportData.byEmployee.map(function(r) {
-          return '<tr><td>' + escapeHtml(r.nik) + '</td><td><strong>' + escapeHtml(r.employeeName) + '</strong></td><td>' + escapeHtml(r.department) + '</td><td>' + r.total + '</td><td><span class="badge badge-green">' + r.granted + '</span></td><td><span class="badge badge-red">' + r.denied + '</span></td><td>' + escapeHtml(r.lastScan) + '</td></tr>';
+        html += '<th>NIP / ID</th><th>Nama Karyawan</th><th>Departemen</th><th>Total Scan</th><th>Berhasil</th><th>Ditolak</th><th>Scan Terakhir</th></tr></thead><tbody>';
+        html += (APP.reportData.byEmployee || []).map(function(r) {
+          var empIdSub = (r.employeeId && r.employeeId !== '-') ? ('<div style="font-size:11px;color:#64748b;">' + escapeHtml(r.employeeId) + '</div>') : '';
+          return '<tr><td><strong>' + escapeHtml(r.nik) + '</strong>' + empIdSub + '</td><td><strong>' + escapeHtml(r.employeeName) + '</strong></td><td>' + escapeHtml(r.department) + '</td><td>' + r.total + '</td><td><span class="badge badge-green">' + r.granted + '</span></td><td><span class="badge badge-red">' + r.denied + '</span></td><td>' + escapeHtml(r.lastScan) + '</td></tr>';
         }).join('') || '<tr><td colspan="7" style="text-align:center;padding:20px;">Tidak ada data.</td></tr>';
       } else if (mode === 'officer') {
         html += '<th>Nama Petugas</th><th>Total Scan</th><th>Berhasil</th><th>Ditolak</th></tr></thead><tbody>';
-        html += APP.reportData.byOfficer.map(function(r) {
+        html += (APP.reportData.byOfficer || []).map(function(r) {
           return '<tr><td><strong>' + escapeHtml(r.officerName) + '</strong></td><td>' + r.total + '</td><td><span class="badge badge-green">' + r.granted + '</span></td><td><span class="badge badge-red">' + r.denied + '</span></td></tr>';
         }).join('') || '<tr><td colspan="4" style="text-align:center;padding:20px;">Tidak ada data.</td></tr>';
       }
 
       html += '</tbody></table>';
       box.innerHTML = html;
+      refreshIcons();
     }
 
     function exportReport(fmt) {
@@ -8072,12 +8573,298 @@
         showToast('Tidak ada data sesuai filter untuk diekspor.', 'info');
         return;
       }
-      var headers = ['LogID', 'Waktu', 'EmployeeID', 'NIP', 'Nama Karyawan', 'Departemen', 'Gate', 'Petugas', 'Jenis Scan', 'Hasil', 'Keterangan'];
+      var headers = ['LogID', 'Waktu Scan', 'Tanggal Operasional Shift', 'Shift', 'EmployeeID', 'NIP', 'Nama Karyawan', 'Departemen', 'Gate', 'Petugas', 'Jenis Scan', 'Hasil', 'Keterangan'];
       var rows = APP.reportData.rawLogs.map(function(r) {
-        return [r.LogID, r.Timestamp, r.EmployeeID, r.NIK, r.EmployeeName, r.Department, r.GateName, r.OfficerName, r.ScanType, r.ScanResult, r.Remarks];
+        return [r.LogID, r.Timestamp, r.ShiftDate || String(r.Timestamp || '').substring(0, 10), r.ShiftLabel || r.Shift || 'Outside Shift', r.EmployeeID, r.NIK, r.EmployeeName, r.Department, r.GateName, r.OfficerName, r.ScanType, r.ScanResult, r.Remarks];
       });
       exportTableData(headers, rows, 'laporan_akses_gate', fmt);
       showToast('Berhasil mengekspor ' + rows.length + ' baris laporan sesuai filter.', 'success');
+    }
+
+    function buildPrintableReportHtml() {
+      var data = APP.reportData;
+      var s = data.summary || {};
+      var params = getReportsFilterParams();
+      var compName = (APP.branding && APP.branding.companyName) || 'PT. Handal Indonesia Motor';
+      var sysName = (APP.branding && APP.branding.systemName) || 'GA-EHS PHONE GATE ACCESS';
+      var modeLabels = {
+        daily: 'Rekap Harian (Tanggal Operasional Shift)',
+        weekly: 'Rekap Mingguan (Tanggal Operasional Shift)',
+        monthly: 'Rekap Bulanan',
+        shift: 'Rekap Per Shift',
+        employee: 'Rekap Per Karyawan',
+        department: 'Rekap Per Departemen',
+        officer: 'Rekap Per Petugas'
+      };
+      var shiftFilterMap = { '': 'Semua Shift', SHIFT_1: 'Shift 1', SHIFT_2: 'Shift 2', OUTSIDE_SHIFT: 'Outside Shift' };
+      var rangeTxt = (params.startDate || '-') + ' s/d ' + (params.endDate || '-');
+      var filterLine = 'Periode Operasional: ' + rangeTxt +
+        ' | Shift: ' + (shiftFilterMap[params.shift || ''] || params.shift) +
+        ' | Dept: ' + (params.department || 'Semua') +
+        ' | Hasil: ' + (params.scanResult || 'Semua');
+
+      var summaryTableHtml = '';
+      var activeMode = APP.reportMode || 'daily';
+      if (activeMode === 'daily' || activeMode === 'weekly' || activeMode === 'monthly' || activeMode === 'department') {
+        var rList = activeMode === 'daily' ? (data.daily || []) : (activeMode === 'weekly' ? (data.weekly || []) : (activeMode === 'monthly' ? (data.monthly || []) : (data.byDepartment || [])));
+        summaryTableHtml = '<table><thead><tr><th>Periode / Kategori</th><th>Total Scan</th><th>Shift 1</th><th>Shift 2</th><th>Berhasil</th><th>Ditolak</th></tr></thead><tbody>' +
+          rList.map(function(r) {
+            return '<tr><td>' + escapeHtml(r.key) + '</td><td>' + r.total + '</td><td>' + (r.shift1 || 0) + '</td><td>' + (r.shift2 || 0) + '</td><td>' + r.granted + '</td><td>' + r.denied + '</td></tr>';
+          }).join('') + '</tbody></table>';
+      } else if (activeMode === 'shift') {
+        summaryTableHtml = '<table><thead><tr><th>Kategori Shift</th><th>Total Scan</th><th>Berhasil</th><th>Ditolak</th></tr></thead><tbody>' +
+          (data.byShift || []).map(function(r) {
+            return '<tr><td>' + escapeHtml(r.key) + '</td><td>' + r.total + '</td><td>' + r.granted + '</td><td>' + r.denied + '</td></tr>';
+          }).join('') + '</tbody></table>';
+      } else if (activeMode === 'employee') {
+        summaryTableHtml = '<table><thead><tr><th>NIP</th><th>Nama Karyawan</th><th>Departemen</th><th>Total</th><th>Berhasil</th><th>Ditolak</th><th>Scan Terakhir</th></tr></thead><tbody>' +
+          (data.byEmployee || []).map(function(r) {
+            return '<tr><td>' + escapeHtml(r.nik) + '</td><td>' + escapeHtml(r.employeeName) + '</td><td>' + escapeHtml(r.department) + '</td><td>' + r.total + '</td><td>' + r.granted + '</td><td>' + r.denied + '</td><td>' + escapeHtml(r.lastScan) + '</td></tr>';
+          }).join('') + '</tbody></table>';
+      } else {
+        summaryTableHtml = '<table><thead><tr><th>Petugas</th><th>Total Scan</th><th>Berhasil</th><th>Ditolak</th></tr></thead><tbody>' +
+          (data.byOfficer || []).map(function(r) {
+            return '<tr><td>' + escapeHtml(r.officerName) + '</td><td>' + r.total + '</td><td>' + r.granted + '</td><td>' + r.denied + '</td></tr>';
+          }).join('') + '</tbody></table>';
+      }
+
+      var rawLogs = (data.rawLogs || []).slice(0, 300);
+      var detailTableHtml = '<table><thead><tr><th>No</th><th>Waktu Scan</th><th>Tgl Op. Shift</th><th>Shift</th><th>NIP</th><th>Nama Karyawan</th><th>Departemen</th><th>Gate</th><th>Hasil</th></tr></thead><tbody>' +
+        rawLogs.map(function(r, idx) {
+          return '<tr><td>' + (idx + 1) + '</td><td>' + escapeHtml(r.Timestamp) + '</td><td>' + escapeHtml(r.ShiftDate || String(r.Timestamp || '').substring(0, 10)) + '</td><td>' + escapeHtml(r.ShiftLabel || 'Outside Shift') + '</td><td>' + escapeHtml(r.NIK) + '</td><td>' + escapeHtml(r.EmployeeName) + '</td><td>' + escapeHtml(r.Department) + '</td><td>' + escapeHtml(r.GateName) + '</td><td>' + (r.ScanResult === 'GRANTED' ? 'DITERIMA' : 'DITOLAK') + '</td></tr>';
+        }).join('') + '</tbody></table>';
+
+      return '<div class="report-print-sheet">' +
+        '<div class="report-print-header">' +
+          '<h1>LAPORAN AKSES KARYAWAN - ' + escapeHtml(sysName) + '</h1>' +
+          '<div class="report-print-meta"><strong>' + escapeHtml(compName) + '</strong> | Dicetak: ' + escapeHtml(new Date().toLocaleString('id-ID')) + '</div>' +
+          '<div class="report-print-meta">' + escapeHtml(filterLine) + '</div>' +
+        '</div>' +
+        '<div class="report-print-kpis">' +
+          '<div class="report-print-kpi"><strong>' + (s.totalScans || 0) + '</strong><span>Total Scan</span></div>' +
+          '<div class="report-print-kpi"><strong>' + (s.totalGranted || 0) + '</strong><span>Akses Berhasil</span></div>' +
+          '<div class="report-print-kpi"><strong>' + (s.totalDenied || 0) + '</strong><span>Akses Ditolak</span></div>' +
+          '<div class="report-print-kpi"><strong>' + (s.shift1Total || 0) + '</strong><span>Scan Shift 1</span></div>' +
+          '<div class="report-print-kpi"><strong>' + (s.shift2Total || 0) + '</strong><span>Scan Shift 2</span></div>' +
+        '</div>' +
+        '<h3 style="font-size:13px;margin:0 0 6px;color:#1e3a8a;">1. ' + escapeHtml(modeLabels[activeMode] || 'Ringkasan Laporan') + '</h3>' +
+        summaryTableHtml +
+        '<h3 style="font-size:13px;margin:10px 0 6px;color:#1e3a8a;">2. Detail Log Scan (' + rawLogs.length + ' dari ' + (data.rawLogs || []).length + ' baris)</h3>' +
+        detailTableHtml +
+      '</div>';
+    }
+
+    function printReport(isPdf) {
+      if (!APP.reportData || !APP.reportData.rawLogs) {
+        showToast('Data laporan belum dimuat.', 'error');
+        return;
+      }
+      var area = document.getElementById('printArea');
+      if (!area) return;
+      area.classList.add('is-report-print');
+      area.innerHTML = buildPrintableReportHtml();
+      if (isPdf) {
+        showToast('Pilih "Simpan sebagai PDF / Save as PDF" pada dialog cetak browser.', 'info');
+      }
+      var cleanupPrint = function() {
+        area.classList.remove('is-report-print');
+        area.innerHTML = '';
+        window.onafterprint = null;
+      };
+      window.onafterprint = cleanupPrint;
+      setTimeout(function() {
+        window.print();
+      }, 150);
+    }
+
+    function exportReportPdf() {
+      printReport(true);
+    }
+
+    /* ============================================================================
+     * MANAJEMEN SHIFT (SHIFT 1 / SHIFT 2 / TIMELINE 24 JAM)
+     * ============================================================================ */
+    function parseTimeToMinClient(str) {
+      var m = String(str || '').trim().match(/^(\d{1,2}):(\d{2})$/);
+      if (!m) return -1;
+      var hh = Number(m[1]);
+      var mm = Number(m[2]);
+      if (hh < 0 || hh > 23 || mm < 0 || mm > 59) return -1;
+      return hh * 60 + mm;
+    }
+
+    function expandShiftIntervalsClient(startMin, endMin) {
+      if (startMin < 0 || endMin < 0 || startMin === endMin) return [];
+      if (startMin < endMin) return [[startMin, endMin]];
+      return [[startMin, 1439], [0, endMin]];
+    }
+
+    function checkShiftConflictClient(s1, s2) {
+      var s1Start = parseTimeToMinClient(s1.start);
+      var s1End = parseTimeToMinClient(s1.end);
+      var s2Start = parseTimeToMinClient(s2.start);
+      var s2End = parseTimeToMinClient(s2.end);
+      if (s1Start < 0 || s1End < 0) return 'Format jam Shift 1 tidak valid (HH:mm).';
+      if (s2Start < 0 || s2End < 0) return 'Format jam Shift 2 tidak valid (HH:mm).';
+      if (s1Start === s1End) return 'Jam mulai dan jam selesai Shift 1 tidak boleh sama.';
+      if (s2Start === s2End) return 'Jam mulai dan jam selesai Shift 2 tidak boleh sama.';
+      if (s1.active && s2.active) {
+        var iv1 = expandShiftIntervalsClient(s1Start, s1End);
+        var iv2 = expandShiftIntervalsClient(s2Start, s2End);
+        for (var i = 0; i < iv1.length; i++) {
+          for (var j = 0; j < iv2.length; j++) {
+            if (iv1[i][0] <= iv2[j][1] && iv2[j][0] <= iv1[i][1]) {
+              return 'Konflik jam operasional! Rentang waktu Shift 1 (' + s1.start + '-' + s1.end + ') bertabrakan dengan Shift 2 (' + s2.start + '-' + s2.end + ').';
+            }
+          }
+        }
+      }
+      return '';
+    }
+
+    function readShiftFormPayload() {
+      return {
+        shift1: {
+          name: ((document.getElementById('shift1Name') || {}).value || '').trim() || 'Shift 1 / Day Shift',
+          start: (document.getElementById('shift1Start') || {}).value || '06:00',
+          end: (document.getElementById('shift1End') || {}).value || '17:00',
+          active: !!(document.getElementById('shift1Active') && document.getElementById('shift1Active').checked)
+        },
+        shift2: {
+          name: ((document.getElementById('shift2Name') || {}).value || '').trim() || 'Shift 2 / Night Shift',
+          start: (document.getElementById('shift2Start') || {}).value || '18:00',
+          end: (document.getElementById('shift2End') || {}).value || '05:00',
+          active: !!(document.getElementById('shift2Active') && document.getElementById('shift2Active').checked)
+        }
+      };
+    }
+
+    function previewShiftTimeline() {
+      var p = readShiftFormPayload();
+      var lbl1 = document.getElementById('shift1ActiveLabel');
+      var lbl2 = document.getElementById('shift2ActiveLabel');
+      if (lbl1) lbl1.textContent = p.shift1.active ? 'Aktif' : 'Nonaktif';
+      if (lbl2) lbl2.textContent = p.shift2.active ? 'Aktif' : 'Nonaktif';
+
+      var sum1 = document.getElementById('shift1SummaryBox');
+      var sum2 = document.getElementById('shift2SummaryBox');
+      var s1Start = parseTimeToMinClient(p.shift1.start);
+      var s1End = parseTimeToMinClient(p.shift1.end);
+      var s2Start = parseTimeToMinClient(p.shift2.start);
+      var s2End = parseTimeToMinClient(p.shift2.end);
+
+      if (sum1) {
+        if (!p.shift1.active) {
+          sum1.textContent = 'Status: Nonaktif. Scan pada rentang ini akan dicatat sebagai Outside Shift.';
+        } else {
+          var cross1 = s1Start > s1End;
+          sum1.textContent = 'Operasional: ' + p.shift1.start + ' - ' + p.shift1.end + ' WIB (' + (cross1 ? 'Lintas Hari' : 'Hari yang sama') + ').';
+        }
+      }
+      if (sum2) {
+        if (!p.shift2.active) {
+          sum2.textContent = 'Status: Nonaktif. Scan pada rentang ini akan dicatat sebagai Outside Shift.';
+        } else {
+          var cross2 = s2Start > s2End;
+          sum2.textContent = 'Operasional: ' + p.shift2.start + ' - ' + p.shift2.end + ' WIB (' + (cross2 ? 'Lintas Hari: scan 00:00-' + p.shift2.end + ' masuk tanggal operasional hari sebelumnya' : 'Hari yang sama') + ').';
+        }
+      }
+
+      var errMsg = checkShiftConflictClient(p.shift1, p.shift2);
+      var alertEl = document.getElementById('shiftConflictAlert');
+      if (alertEl) {
+        if (errMsg) {
+          alertEl.textContent = errMsg;
+          alertEl.classList.remove('hidden');
+        } else {
+          alertEl.textContent = '';
+          alertEl.classList.add('hidden');
+        }
+      }
+
+      var track = document.getElementById('shiftTimelineTrack');
+      if (!track) return;
+      var segs = [];
+      if (p.shift1.active) {
+        expandShiftIntervalsClient(s1Start, s1End).forEach(function(iv) {
+          segs.push({ cls: 'is-s1', start: iv[0], end: iv[1], label: 'Shift 1' });
+        });
+      }
+      if (p.shift2.active) {
+        expandShiftIntervalsClient(s2Start, s2End).forEach(function(iv) {
+          segs.push({ cls: 'is-s2', start: iv[0], end: iv[1], label: 'Shift 2' });
+        });
+      }
+      track.innerHTML = segs.map(function(sg) {
+        var leftPct = (sg.start / 1440) * 100;
+        var widthPct = ((sg.end - sg.start + 1) / 1440) * 100;
+        return '<div class="shift-timeline-seg ' + sg.cls + '" style="left:' + leftPct.toFixed(2) + '%;width:' + widthPct.toFixed(2) + '%;" title="' + escapeHtml(sg.label) + '">' + (widthPct > 12 ? escapeHtml(sg.label) : '') + '</div>';
+      }).join('');
+    }
+
+    function applyShiftConfigForm(res) {
+      if (!res) return;
+      APP.shiftConfig = res;
+      APP.cacheLoaded.shifts = true;
+      var s1 = res.shift1 || { name: 'Shift 1 / Day Shift', start: '06:00', end: '17:00', active: true };
+      var s2 = res.shift2 || { name: 'Shift 2 / Night Shift', start: '18:00', end: '05:00', active: true };
+      var setVal = function(id, val) { var el = document.getElementById(id); if (el) el.value = val; };
+      var setChk = function(id, val) { var el = document.getElementById(id); if (el) el.checked = !!val; };
+      setVal('shift1Name', s1.name || 'Shift 1 / Day Shift');
+      setVal('shift1Start', s1.start || '06:00');
+      setVal('shift1End', s1.end || '17:00');
+      setChk('shift1Active', s1.active !== false);
+      setVal('shift2Name', s2.name || 'Shift 2 / Night Shift');
+      setVal('shift2Start', s2.start || '18:00');
+      setVal('shift2End', s2.end || '05:00');
+      setChk('shift2Active', s2.active !== false);
+
+      var liveName = document.getElementById('shiftLiveActiveName');
+      var liveOp = document.getElementById('shiftLiveOpDate');
+      if (res.currentShift) {
+        if (liveName) liveName.textContent = res.currentShift.name || res.currentShift.label || 'Outside Shift';
+        if (liveOp) liveOp.textContent = 'Tanggal Operasional Shift: ' + (res.currentShift.operationalDate || '-') + ' | Waktu Server WIB: ' + (res.currentTime || '-');
+      }
+      previewShiftTimeline();
+      refreshIcons();
+    }
+
+    function loadShiftsPage(opts) {
+      opts = opts || {};
+      var hasCached = !!(APP.cacheLoaded.shifts && APP.shiftConfig);
+      if (hasCached) applyShiftConfigForm(APP.shiftConfig);
+      var useSilent = opts.silent !== undefined ? !!opts.silent : hasCached;
+      callApi('getShiftConfig', [APP.token], {
+        silent: useSilent,
+        suppressErrorToast: useSilent,
+        loadingText: 'Memuat konfigurasi shift...'
+      }).then(applyShiftConfigForm);
+    }
+
+    function resetDefaultShiftForm() {
+      applyShiftConfigForm({
+        shift1: { name: 'Shift 1 / Day Shift', start: '06:00', end: '17:00', active: true },
+        shift2: { name: 'Shift 2 / Night Shift', start: '18:00', end: '05:00', active: true },
+        currentShift: APP.shiftConfig ? APP.shiftConfig.currentShift : null,
+        currentTime: APP.shiftConfig ? APP.shiftConfig.currentTime : ''
+      });
+      showToast('Nilai default Shift 1 (06:00-17:00) & Shift 2 (18:00-05:00) diterapkan di form. Klik Simpan Perubahan Shift.', 'info');
+    }
+
+    function handleSaveShiftConfig() {
+      var payload = readShiftFormPayload();
+      var conflictErr = checkShiftConflictClient(payload.shift1, payload.shift2);
+      if (conflictErr) {
+        showToast(conflictErr, 'error');
+        return;
+      }
+      callApi('saveShiftConfig', [APP.token, payload], { loadingText: 'Menyimpan konfigurasi shift...' })
+        .then(function(res) {
+          applyShiftConfigForm(res);
+          APP.cacheLoaded.dashboard = false;
+          APP.cacheLoaded.monitoring = false;
+          showActionSuccessPopup('Konfigurasi Shift Disimpan!', 'Jam operasional Shift 1 dan Shift 2 berhasil diperbarui secara otomatis.');
+        });
     }
 
     /* ============================================================================
@@ -9338,7 +10125,7 @@
       rootClone.querySelectorAll('.sidebar-nav .nav-item').forEach(function(btn) {
         btn.classList.remove('hidden');
       });
-      var clearIds = ['toastContainer', 'printArea', 'adminAreaStatsGrid', 'adminStatsGrid', 'dashRecentBody', 'empTableBody', 'qrGridContainer', 'officersTableBody', 'histTableBody', 'historyStatsGrid', 'monStatsGrid', 'monScannedBody', 'monUnscannedBody', 'monDeptSummaryBody', 'empReviewerScopeNote', 'accReviewerScopeBox', 'reportSummaryGrid', 'reportTableContainer', 'settingsGateBody', 'settingsDeptBody', 'offRecentList', 'offHistoryList', 'officerScannerMount', 'adminScannerMount'];
+      var clearIds = ['toastContainer', 'printArea', 'adminShiftStatsGrid', 'adminAreaStatsGrid', 'adminStatsGrid', 'dashRecentBody', 'empTableBody', 'qrGridContainer', 'officersTableBody', 'histTableBody', 'historyStatsGrid', 'monStatsGrid', 'monScannedBody', 'monUnscannedBody', 'monDeptSummaryBody', 'empReviewerScopeNote', 'accReviewerScopeBox', 'reportSummaryGrid', 'reportTableContainer', 'settingsGateBody', 'settingsDeptBody', 'offRecentList', 'offHistoryList', 'officerScannerMount', 'adminScannerMount'];
       clearIds.forEach(function(id) {
         var el = rootClone.querySelector('#' + id);
         if (el) el.innerHTML = '';
@@ -9820,9 +10607,9 @@
         voicePillHtml +
         photoHtml +
         empBoxHtml +
-        '<div style="font-size:11px;line-height:1.35;color:#475569;margin-bottom:4px;">' +
-          'Waktu: <strong>' + escapeHtml(res.timestamp) + '</strong><br/>' +
-          'Gate: <strong>' + escapeHtml(res.gateName) + '</strong> (' + escapeHtml(res.scanType) + ') • Petugas: <strong>' + escapeHtml(res.officerName) + '</strong>' +
+        '<div style="font-size:11px;line-height:1.45;color:#475569;margin-bottom:4px;">' +
+          'Waktu: <strong>' + escapeHtml(res.timestamp) + '</strong> ' + renderShiftBadge(res.shift, res.shiftDate, res.timestamp) + '<br/>' +
+          'Gate: <strong>' + escapeHtml(res.gateName) + '</strong> (' + escapeHtml(res.scanType) + ') | Petugas: <strong>' + escapeHtml(res.officerName) + '</strong>' +
         '</div>' +
         afterScanHtml +
       '</div>';
@@ -10107,11 +10894,13 @@
       var dateEl = document.getElementById('monDate');
       var areaEl = document.getElementById('monArea');
       var deptEl = document.getElementById('monDept');
+      var shiftEl = document.getElementById('monShift');
       var statusEl = document.getElementById('monStatus');
       var prevDate = dateEl ? dateEl.value : todayStr;
       if (searchEl) searchEl.value = '';
       if (dateEl) dateEl.value = todayStr;
       if (areaEl) areaEl.value = '';
+      if (shiftEl) shiftEl.value = '';
       if (statusEl) statusEl.value = 'all';
       APP.monitoring.activeSubTab = 'scanned';
       populateMonitoringDeptFilter();
@@ -10129,6 +10918,7 @@
         date: (document.getElementById('monDate') || {}).value || (APP.monitoring && APP.monitoring.date) || getLocalTodayIsoDate(),
         area: (document.getElementById('monArea') || {}).value || '',
         dept: (document.getElementById('monDept') || {}).value || '',
+        shift: (document.getElementById('monShift') || {}).value || '',
         status: (document.getElementById('monStatus') || {}).value || 'all'
       };
     }
@@ -10140,7 +10930,7 @@
         if (f.area && String(emp.areaCode || '').toUpperCase() !== f.area) return false;
         if (f.dept && emp.department !== f.dept) return false;
         if (f.search) {
-          var hay = (String(emp.name || '') + ' ' + String(emp.nik || '') + ' ' + String(emp.department || '')).toLowerCase();
+          var hay = (String(emp.name || '') + ' ' + String(emp.nik || '') + ' ' + String(emp.employeeId || '') + ' ' + String(emp.department || '')).toLowerCase();
           if (hay.indexOf(f.search) === -1) return false;
         }
         return true;
@@ -10151,9 +10941,10 @@
       var deptAggMap = {};
 
       list.forEach(function(emp) {
-        if (emp.hasScanned) {
+        var isScannedMatch = emp.hasScanned && (!f.shift || String(emp.lastScanShift || '') === f.shift);
+        if (isScannedMatch) {
           scannedAll.push(emp);
-        } else {
+        } else if (!emp.hasScanned) {
           unscannedAll.push(emp);
         }
         var dKey = emp.department || 'Tidak Diketahui';
@@ -10168,8 +10959,8 @@
           };
         }
         deptAggMap[dKey].totalActive++;
-        if (emp.hasScanned) deptAggMap[dKey].scanned++;
-        else deptAggMap[dKey].unscanned++;
+        if (isScannedMatch) deptAggMap[dKey].scanned++;
+        else if (!emp.hasScanned) deptAggMap[dKey].unscanned++;
       });
 
       var deptSummary = Object.keys(deptAggMap).map(function(k) {
@@ -10267,8 +11058,10 @@
       if (metaEl) {
         var areaText = model.filters.area ? ('Area ' + (model.filters.area === 'OFFICE' ? 'Office' : 'Produksi')) : 'Semua Area';
         var deptText = model.filters.dept ? ('Departemen ' + model.filters.dept) : 'Semua Departemen';
+        var shiftMapTxt = { '': 'Semua Shift', SHIFT_1: 'Shift 1', SHIFT_2: 'Shift 2', OUTSIDE_SHIFT: 'Outside Shift' };
+        var shiftText = shiftMapTxt[model.filters.shift || ''] || model.filters.shift;
         var syncText = model.generatedAt ? (' | Sinkron: ' + model.generatedAt) : '';
-        metaEl.textContent = 'Tanggal: ' + model.date + ' | Scope: ' + areaText + ', ' + deptText + syncText;
+        metaEl.textContent = 'Tanggal Op. Shift: ' + model.date + ' | ' + shiftText + ' | Scope: ' + areaText + ', ' + deptText + syncText;
       }
 
       var statsGrid = document.getElementById('monStatsGrid');
@@ -10324,22 +11117,25 @@
       var tbodyS = document.getElementById('monScannedBody');
       if (tbodyS) {
         if (!sSlice.length) {
-          tbodyS.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#64748b;padding:24px;">Tidak ada karyawan pada daftar Sudah Scan sesuai filter.</td></tr>';
+          tbodyS.innerHTML = '<tr><td colspan="9" style="text-align:center;color:#64748b;padding:24px;">Tidak ada karyawan pada daftar Sudah Scan sesuai filter.</td></tr>';
         } else {
           tbodyS.innerHTML = sSlice.map(function(emp, idx) {
             var areaBadge = emp.areaCode === 'OFFICE'
               ? '<span class="badge badge-blue">Office</span>'
               : '<span class="badge badge-indigo">Produksi</span>';
+            var scanDatePart = emp.lastScanDate || String(emp.lastScanTimestamp || '').substring(0, 10) || model.date;
             var timeLabel = emp.lastScanTime || emp.lastScanTimestamp || '-';
             var gateNote = emp.lastGateName ? ('<div style="font-size:11px;color:#64748b;margin-top:2px;">' + escapeHtml(emp.lastGateName) + (emp.lastScanType ? ' (' + escapeHtml(emp.lastScanType) + ')' : '') + '</div>') : '';
+            var empIdLine = emp.employeeId ? ('<div style="font-size:11px;color:#64748b;">' + escapeHtml(emp.employeeId) + '</div>') : '';
             return '<tr>' +
               '<td class="td-nowrap">' + (sStart + idx + 1) + '</td>' +
               '<td>' + renderMonitoringAvatarCell(emp) + '</td>' +
               '<td><strong>' + escapeHtml(emp.name) + '</strong></td>' +
-              '<td class="td-nowrap">' + escapeHtml(emp.nik) + '</td>' +
+              '<td class="td-nowrap"><strong>' + escapeHtml(emp.nik) + '</strong>' + empIdLine + '</td>' +
               '<td>' + escapeHtml(emp.department) + '</td>' +
               '<td class="td-nowrap">' + areaBadge + '</td>' +
-              '<td class="td-nowrap"><strong>' + escapeHtml(timeLabel) + '</strong>' + gateNote + '</td>' +
+              '<td class="td-nowrap"><strong>' + escapeHtml(timeLabel) + '</strong><div style="font-size:11px;color:#475569;">' + escapeHtml(scanDatePart) + '</div>' + gateNote + '</td>' +
+              '<td class="td-nowrap">' + renderShiftBadge(emp.lastScanShift, emp.lastScanShiftDate, emp.lastScanTimestamp) + '</td>' +
               '<td class="td-nowrap"><span class="badge badge-green"><i data-lucide="check-circle-2" style="width:12px;height:12px;"></i> Sudah Scan</span></td>' +
               '</tr>';
           }).join('');
@@ -10361,11 +11157,12 @@
             var areaBadge = emp.areaCode === 'OFFICE'
               ? '<span class="badge badge-blue">Office</span>'
               : '<span class="badge badge-indigo">Produksi</span>';
+            var empIdLine = emp.employeeId ? ('<div style="font-size:11px;color:#64748b;">' + escapeHtml(emp.employeeId) + '</div>') : '';
             return '<tr>' +
               '<td class="td-nowrap">' + (uStart + idx + 1) + '</td>' +
               '<td>' + renderMonitoringAvatarCell(emp) + '</td>' +
               '<td><strong>' + escapeHtml(emp.name) + '</strong></td>' +
-              '<td class="td-nowrap">' + escapeHtml(emp.nik) + '</td>' +
+              '<td class="td-nowrap"><strong>' + escapeHtml(emp.nik) + '</strong>' + empIdLine + '</td>' +
               '<td>' + escapeHtml(emp.department) + '</td>' +
               '<td class="td-nowrap">' + areaBadge + '</td>' +
               '<td class="td-nowrap"><span class="badge badge-red"><i data-lucide="x-circle" style="width:12px;height:12px;"></i> Belum Scan</span></td>' +
@@ -10453,16 +11250,18 @@
 
       if (mode === 'scanned') {
         html += '<h3>Daftar Karyawan Sudah Scan (' + model.scannedList.length + ' karyawan)</h3><table><thead><tr>' +
-          '<th>No</th><th>NIP</th><th>Nama Karyawan</th><th>Departemen</th><th>Area</th><th>Waktu Scan Terakhir</th><th>Lokasi Gate</th><th>Petugas</th><th>Status Scan</th>' +
+          '<th>No</th><th>ID Karyawan</th><th>NIP</th><th>Nama Karyawan</th><th>Departemen</th><th>Area</th><th>Tanggal &amp; Waktu Scan</th><th>Shift</th><th>Lokasi Gate</th><th>Petugas</th><th>Status Scan</th>' +
           '</tr></thead><tbody>';
         html += model.scannedList.map(function(emp, idx) {
           return '<tr>' +
             safeCell(idx + 1, false) +
+            safeCell(emp.employeeId || '-', true) +
             safeCell(emp.nik, true) +
             safeCell(emp.name, false) +
             safeCell(emp.department, false) +
             safeCell(emp.area, false) +
             safeCell(emp.lastScanTimestamp || emp.lastScanTime || '-', true) +
+            safeCell(emp.lastScanShiftLabel || 'Outside Shift', false) +
             safeCell(emp.lastGateName || '-', false) +
             safeCell(emp.lastOfficerName || '-', false) +
             '<td style="background:#dcfce7;color:#15803d;font-weight:bold;">Sudah Scan</td>' +
@@ -10471,11 +11270,12 @@
         html += '</tbody></table>';
       } else if (mode === 'unscanned') {
         html += '<h3>Daftar Karyawan Belum Scan (' + model.unscannedList.length + ' karyawan)</h3><table><thead><tr>' +
-          '<th>No</th><th>NIP</th><th>Nama Karyawan</th><th>Departemen</th><th>Area</th><th>Status Scan</th>' +
+          '<th>No</th><th>ID Karyawan</th><th>NIP</th><th>Nama Karyawan</th><th>Departemen</th><th>Area</th><th>Status Scan</th>' +
           '</tr></thead><tbody>';
         html += model.unscannedList.map(function(emp, idx) {
           return '<tr>' +
             safeCell(idx + 1, false) +
+            safeCell(emp.employeeId || '-', true) +
             safeCell(emp.nik, true) +
             safeCell(emp.name, false) +
             safeCell(emp.department, false) +
@@ -10512,7 +11312,7 @@
         html += '</tbody></table>';
 
         html += '<h3>3. Detail Seluruh Karyawan Aktif</h3><table><thead><tr>' +
-          '<th>No</th><th>NIP</th><th>Nama Karyawan</th><th>Departemen</th><th>Area</th><th>Waktu Scan Terakhir</th><th>Status Scan</th>' +
+          '<th>No</th><th>ID Karyawan</th><th>NIP</th><th>Nama Karyawan</th><th>Departemen</th><th>Area</th><th>Tanggal &amp; Waktu Scan</th><th>Shift</th><th>Status Scan</th>' +
           '</tr></thead><tbody>';
         var detailRows = [];
         if (f.status !== 'unscanned') detailRows = detailRows.concat(model.scannedList);
@@ -10521,11 +11321,13 @@
           var badgeStyle = emp.hasScanned ? 'background:#dcfce7;color:#15803d;font-weight:bold;' : 'background:#fee2e2;color:#b91c1c;font-weight:bold;';
           return '<tr>' +
             safeCell(idx + 1, false) +
+            safeCell(emp.employeeId || '-', true) +
             safeCell(emp.nik, true) +
             safeCell(emp.name, false) +
             safeCell(emp.department, false) +
             safeCell(emp.area, false) +
             safeCell(emp.hasScanned ? (emp.lastScanTimestamp || emp.lastScanTime || '-') : '-', true) +
+            safeCell(emp.hasScanned ? (emp.lastScanShiftLabel || 'Outside Shift') : '-', false) +
             '<td style="' + badgeStyle + '">' + (emp.hasScanned ? 'Sudah Scan' : 'Belum Scan') + '</td>' +
             '</tr>';
         }).join('');
