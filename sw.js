@@ -1,9 +1,9 @@
 /* Service Worker - GA-EHS Phone Gate Access (Vercel) */
-var CACHE_NAME = 'him-gate-vercel-v2';
+var CACHE_NAME = 'him-gate-vercel-v3';
 var SHELL_ASSETS = [
   '/',
   '/index.html',
-  '/favicon.png',
+  '/favicon.png?v=2',
   '/manifest.json'
 ];
 
