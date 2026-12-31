@@ -3138,6 +3138,7 @@
                 <thead>
                   <tr>
                     <th>No</th>
+                    <th style="width:62px;">Foto</th>
                     <th>NIP</th>
                     <th>Nama Karyawan</th>
                     <th>Departemen</th>
@@ -6888,6 +6889,27 @@
       });
     }
 
+    function openEmployeeTablePhoto(empId) {
+      var list = APP.employees || [];
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].EmployeeID === empId && list[i].PhotoURL) {
+          openPhotoLightbox(list[i].PhotoURL, false);
+          return;
+        }
+      }
+    }
+
+    function renderEmployeeAvatarCell(emp) {
+      var rawPhoto = String((emp && emp.PhotoURL) || '').trim();
+      if (!rawPhoto) {
+        return '<div class="mon-avatar-thumb" title="Belum ada foto"><i data-lucide="user" style="width:18px;height:18px;"></i></div>';
+      }
+      var urls = getDrivePhotoDisplayUrls(rawPhoto, 320);
+      return '<div class="mon-avatar-thumb is-clickable" onclick="openEmployeeTablePhoto(\'' + escapeHtml(emp.EmployeeID) + '\')" title="Klik untuk perbesar foto">' +
+        '<img src="' + escapeHtml(urls.primary) + '" alt="' + escapeHtml(emp.EmployeeName || 'Foto') + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="handleDriveImgFallback(this, \'' + escapeHtml(urls.fallback) + '\', function(el){var p=el.parentNode;if(p){p.classList.remove(\'is-clickable\');p.onclick=null;p.innerHTML=\'<i data-lucide=\\\'user\\\' style=\\\'width:18px;height:18px;\\\'></i>\';refreshIcons();}})" />' +
+      '</div>';
+    }
+
     function renderEmployeesTable(page) {
       if (page) APP.empPage = page;
       updateEmpCategoryFilterCounts();
@@ -6902,7 +6924,7 @@
       var readonly = isReviewerUser();
 
       if (!slice.length) {
-        tbody.innerHTML = '<tr><td colspan="' + (readonly ? '9' : '10') + '" style="text-align:center;color:#64748b;padding:24px;">Tidak ada data karyawan sesuai filter.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="' + (readonly ? '10' : '11') + '" style="text-align:center;color:#64748b;padding:24px;">Tidak ada data karyawan sesuai filter.</td></tr>';
       } else {
         tbody.innerHTML = slice.map(function(e, idx) {
           var empBadge = e.AccessStatus === 'ACTIVE'
@@ -6923,6 +6945,7 @@
 
           return '<tr>' +
             '<td class="td-nowrap">' + (start + idx + 1) + '</td>' +
+            '<td>' + renderEmployeeAvatarCell(e) + '</td>' +
             '<td class="td-nowrap"><strong>' + escapeHtml(e.NIK) + '</strong></td>' +
             '<td>' + escapeHtml(e.EmployeeName) + '</td>' +
             '<td>' + escapeHtml(e.Department) + '</td>' +
