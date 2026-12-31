@@ -3071,6 +3071,7 @@
                 <thead>
                   <tr>
                     <th>Waktu</th>
+                    <th style="width:62px;">Foto</th>
                     <th>NIP</th>
                     <th>Nama Karyawan</th>
                     <th>Departemen</th>
@@ -3265,6 +3266,7 @@
                 <thead>
                   <tr>
                     <th><span class="th-inner"><i data-lucide="clock" style="width:14px;height:14px;"></i>Tanggal &amp; Waktu</span></th>
+                    <th style="width:66px;"><span class="th-inner"><i data-lucide="image" style="width:14px;height:14px;"></i>Foto</span></th>
                     <th><span class="th-inner"><i data-lucide="user" style="width:14px;height:14px;"></i>Nama Karyawan</span></th>
                     <th><span class="th-inner"><i data-lucide="id-card" style="width:14px;height:14px;"></i>NIP / ID</span></th>
                     <th><span class="th-inner"><i data-lucide="building-2" style="width:14px;height:14px;"></i>Departemen</span></th>
@@ -6601,7 +6603,7 @@
       APP.dashboardRecentScans = data.recentScans || [];
       var tbody = document.getElementById('dashRecentBody');
       if (!APP.dashboardRecentScans.length) {
-        tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;color:#64748b;padding:20px;">Belum ada aktivitas scan tercatat.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="12" style="text-align:center;color:#64748b;padding:20px;">Belum ada aktivitas scan tercatat.</td></tr>';
       } else {
         tbody.innerHTML = APP.dashboardRecentScans.map(function(r, idx) {
           var badge = r.ScanResult === 'GRANTED'
@@ -6609,6 +6611,7 @@
             : '<span class="badge badge-red">DITOLAK</span>';
           return '<tr class="hist-row-clickable" onclick="openScanDetailModal(\'dashboard\', ' + idx + ')" title="Klik untuk melihat detail scan &amp; foto karyawan">' +
             '<td class="td-nowrap">' + escapeHtml(r.Timestamp) + '</td>' +
+            '<td>' + renderScanLogAvatarCell(r, 'dashboard', idx) + '</td>' +
             '<td class="td-nowrap">' + escapeHtml(r.NIK) + '</td>' +
             '<td><strong>' + escapeHtml(r.EmployeeName) + '</strong></td>' +
             '<td>' + escapeHtml(r.Department) + '</td>' +
@@ -8619,7 +8622,7 @@
 
         var tbody = document.getElementById('histTableBody');
         if (!APP.scanHistory.length) {
-          tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;color:#64748b;padding:24px;">Tidak ada riwayat scan ditemukan.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="12" style="text-align:center;color:#64748b;padding:24px;">Tidak ada riwayat scan ditemukan.</td></tr>';
           refreshIcons();
           return;
         }
@@ -8630,6 +8633,7 @@
           var empIdSub = (r.EmployeeID && r.EmployeeID !== '-') ? ('<div style="font-size:11px;color:#64748b;">' + escapeHtml(r.EmployeeID) + '</div>') : '';
           return '<tr class="hist-row-clickable" onclick="openScanDetailModal(\'adminHistory\', ' + idx + ')" title="Klik untuk melihat detail scan &amp; foto karyawan">' +
             '<td class="td-nowrap">' + escapeHtml(r.Timestamp) + '</td>' +
+            '<td>' + renderScanLogAvatarCell(r, 'adminHistory', idx) + '</td>' +
             '<td><strong>' + escapeHtml(r.EmployeeName) + '</strong></td>' +
             '<td class="td-nowrap"><strong>' + escapeHtml(r.NIK) + '</strong>' + empIdSub + '</td>' +
             '<td>' + escapeHtml(r.Department) + '</td>' +
@@ -9762,11 +9766,11 @@
       }
       box.innerHTML = rows.map(function(r, idx) {
         var ok = r.ScanResult === 'GRANTED';
-        var rawPhoto = String(r.PhotoURL || '').trim();
+        var rawPhoto = getScanLogPhotoUrl(r);
         var avatarHtml = '<div class="off-hist-avatar"><i data-lucide="user" style="width:20px;height:20px;"></i></div>';
         if (rawPhoto) {
           var pUrls = getDrivePhotoDisplayUrls(rawPhoto, 240);
-          avatarHtml = '<div class="off-hist-avatar"><img src="' + escapeHtml(pUrls.primary) + '" alt="' + escapeHtml(r.EmployeeName) + '" referrerpolicy="no-referrer" onerror="handleDriveImgFallback(this, \'' + escapeHtml(pUrls.fallback) + '\', function(el){var p=el.parentNode;if(p){p.innerHTML=\'<i data-lucide=\\\'user\\\' style=\\\'width:20px;height:20px;\\\'></i>\';refreshIcons();}})" /></div>';
+          avatarHtml = '<div class="off-hist-avatar" style="cursor:pointer;" onclick="openScanLogPhoto(\'' + sourceKey + '\', ' + idx + ', event)" title="Klik untuk perbesar foto"><img src="' + escapeHtml(pUrls.primary) + '" alt="' + escapeHtml(r.EmployeeName) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="handleDriveImgFallback(this, \'' + escapeHtml(pUrls.fallback) + '\', function(el){var p=el.parentNode;if(p){p.onclick=null;p.style.cursor=\'default\';p.innerHTML=\'<i data-lucide=\\\'user\\\' style=\\\'width:20px;height:20px;\\\'></i>\';refreshIcons();}})" /></div>';
         }
         var shiftPart = r.Shift ? (' ' + renderShiftBadge(r.Shift, r.ShiftDate, r.Timestamp)) : '';
         return '<div class="off-hist-card" style="border-left:5px solid ' + (ok ? 'var(--green-600)' : 'var(--red-600)') + ';" onclick="openScanDetailModal(\'' + sourceKey + '\', ' + idx + ')" title="Ketuk untuk melihat detail scan &amp; foto karyawan">' +
@@ -9793,6 +9797,40 @@
     /* ============================================================================
      * MODAL DETAIL RIWAYAT SCAN (PETUGAS, DEPT HEAD / REVIEWER, SUPER ADMIN)
      * ============================================================================ */
+    function getScanLogPhotoUrl(row) {
+      if (!row) return '';
+      var raw = String(row.PhotoURL || '').trim();
+      if (raw) return raw;
+      var fb = resolveEmployeeFallbackForLog(row);
+      return fb ? String(fb.PhotoURL || '').trim() : '';
+    }
+
+    function openScanLogPhoto(source, idx, ev) {
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+      var listMap = {
+        dashboard: APP.dashboardRecentScans || [],
+        adminHistory: APP.scanHistory || [],
+        officerRecent: APP.officerRecentScans || [],
+        officerHistory: APP.officerScanHistory || []
+      };
+      var row = (listMap[source] || [])[idx];
+      var url = getScanLogPhotoUrl(row);
+      if (url) {
+        openPhotoLightbox(url, false);
+      }
+    }
+
+    function renderScanLogAvatarCell(row, source, idx) {
+      var rawPhoto = getScanLogPhotoUrl(row);
+      if (!rawPhoto) {
+        return '<div class="mon-avatar-thumb" title="Belum ada foto"><i data-lucide="user" style="width:18px;height:18px;"></i></div>';
+      }
+      var urls = getDrivePhotoDisplayUrls(rawPhoto, 320);
+      return '<div class="mon-avatar-thumb is-clickable" onclick="openScanLogPhoto(\'' + source + '\', ' + idx + ', event)" title="Klik untuk perbesar foto">' +
+        '<img src="' + escapeHtml(urls.primary) + '" alt="' + escapeHtml(row.EmployeeName || 'Foto') + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="handleDriveImgFallback(this, \'' + escapeHtml(urls.fallback) + '\', function(el){var p=el.parentNode;if(p){p.classList.remove(\'is-clickable\');p.onclick=null;p.innerHTML=\'<i data-lucide=\\\'user\\\' style=\\\'width:18px;height:18px;\\\'></i>\';refreshIcons();}})" />' +
+      '</div>';
+    }
+
     function resolveEmployeeFallbackForLog(log) {
       if (!log) return null;
       var list = APP.employees || [];
